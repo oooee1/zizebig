@@ -3617,7 +3617,6 @@ img { max-width:100%; }
         window.updateDeveloperScoreDisplay = updateDeveloperScoreDisplay;
         updateDeveloperScoreDisplay();
 
-        document.addEventListener('contextmenu', event => event.preventDefault());
 
         // 專案素材總清單：收錄 pct/ 與 audio/ 目前所有檔案，包含劇情暫未引用的備用素材。
         // 這份清單只登記路徑，不會把所有圖片塞到畫面，也不會在啟動時一次下載全部素材，避免拖慢載入。
@@ -11985,7 +11984,6 @@ function openPersonalityResult(first,second){
                 credits.addEventListener("pointerdown",startHold);
                 document.addEventListener("pointerup",endHold);
                 document.addEventListener("pointercancel",endHold);
-                credits.addEventListener("contextmenu",event=>event.preventDefault());
                 window.addEventListener("blur",endHold);
             }
         }
@@ -13409,7 +13407,6 @@ document.addEventListener('keydown', function(e) {
     }
 });
 
-document.addEventListener('contextmenu', event => event.preventDefault());
 document.addEventListener('dragstart', function(e) {
     if (e.target.tagName === 'IMG') {
         e.preventDefault();
