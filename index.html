@@ -17933,6 +17933,23 @@ body.comic-scene-active #game-container > #對話框,body.comic-scene-active #ga
   saveButton.removeAttribute("onclick");saveButton.onclick=null;
   saveButton.addEventListener("click",function(event){
    event.preventDefault();event.stopPropagation();
+   // 桌機直接下載結果圖；手機與平板維持原本預覽／分享流程。
+   if(window.matchMedia("(min-width:901px) and (pointer:fine)").matches){
+    const first=window.__personalityResultFirst||"好奇星",second=window.__personalityResultSecond||first;
+    activeFile=fileFor(first,second);
+    const label=saveButton.querySelector("span"),oldLabel=label?.textContent||"保存結果";
+    if(label)label.textContent="下載中...";
+    preloadShareImage(first,second).then(blob=>{
+     downloadWithBlob(blob,null);
+     if(label)label.textContent="下載完成";
+     setTimeout(()=>{if(label)label.textContent=oldLabel;},1800);
+    }).catch(error=>{
+     console.error("[結果保存] 下載失敗：",error);
+     if(label)label.textContent=oldLabel;
+     alert("下載結果圖片失敗，請稍後再試。");
+    });
+    return;
+   }
    openPreview().catch(error=>{console.error("[結果預覽] 開啟失敗：",error);alert("目前無法開啟保存結果，請重新整理後再試一次。");});
   },true);
  }
@@ -19754,5 +19771,12 @@ body.opening-comic-controls #game-container > #skip-btn img{
   height:55%!important;
   max-width:55%!important;
   max-height:55%!important;
+}
+</style>
+
+<style id="desktop-my-choice-double-size-and-result-direct-download-20261130">
+/* 桌機「我的選擇」字級放大兩倍；手機樣式完全不受影響。 */
+@media (min-width:901px) and (pointer:fine){
+ #my-choice-result-button{font-size:clamp(102px,calc(24vw - 58px),202px)!important;}
 }
 </style>
