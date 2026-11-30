@@ -13192,23 +13192,45 @@ overlay.style.cssText = "position:fixed;left:"+rect.left+"px;top:"+rect.top+"px;
                     showStartupLoading("正在載入開始介面...");
                     window.__zizebigStartupStage = "載入開始介面 Logo、標準字與背景影片";
                     const video = document.getElementById("intro-start-video");
-                    // 優先載入 CPTrans 與 Dela；最多等 2.8 秒，避免字體網路慢時卡住開始介面。
+                    // 必須先確認兩套自訂字體載入完成，才允許進入開始介面。
+                    // 第一次載入失敗時自動重新整理一次；第二次仍失敗就不再阻擋遊戲。
                     const fontReady = (async () => {
-                        if (!document.fonts || !document.fonts.load) return true;
-                        const fontLoads = Promise.all([
-                            document.fonts.load('400 16px "CPTrans"'),
-                            document.fonts.load('400 16px "Dela Gothic One"'),
-                            document.fonts.ready
-                        ]);
-                        await Promise.race([
-                            fontLoads,
-                            new Promise(resolve => setTimeout(resolve, 2800))
-                        ]);
-                        return true;
-                    })().catch(error => {
-                        console.warn("[開始介面] 字體載入略有延遲，先繼續顯示：", error);
-                        return true;
-                    });
+                        const retryKey = "zizebig-font-reload-retried";
+                        try {
+                            if (!document.fonts || !document.fonts.load) {
+                                throw new Error("瀏覽器不支援自訂字體載入確認");
+                            }
+                            await Promise.race([
+                                Promise.all([
+                                    document.fonts.load('400 16px "CPTrans"'),
+                                    document.fonts.load('400 16px "Dela Gothic One"'),
+                                    document.fonts.ready
+                                ]),
+                                new Promise((_, reject) => setTimeout(
+                                    () => reject(new Error("字體載入超過 15 秒")), 15000
+                                ))
+                            ]);
+                            if (!document.fonts.check('16px "CPTrans"') ||
+                                !document.fonts.check('16px "Dela Gothic One"')) {
+                                throw new Error("字體載入後仍無法確認可用");
+                            }
+                            try { sessionStorage.removeItem(retryKey); } catch (_) {}
+                            return true;
+                        } catch (error) {
+                            console.warn("[開始介面] 字體載入失敗：", error);
+                            let alreadyRetried = false;
+                            try { alreadyRetried = sessionStorage.getItem(retryKey) === "1"; } catch (_) {}
+                            if (!alreadyRetried) {
+                                try { sessionStorage.setItem(retryKey, "1"); } catch (_) {}
+                                console.warn("[開始介面] 將自動重新整理一次，重新嘗試載入字體。");
+                                location.reload();
+                                return await new Promise(() => {});
+                            }
+                            try { sessionStorage.removeItem(retryKey); } catch (_) {}
+                            console.warn("[開始介面] 第二次仍無法載入字體，略過字體等待並繼續遊戲。");
+                            return true;
+                        }
+                    })();
                     const videoReady = new Promise(resolve => {
                         if (!video) { resolve(true); return; }
                         let finished = false;
