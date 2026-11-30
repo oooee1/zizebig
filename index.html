@@ -3143,7 +3143,7 @@ img { max-width:100%; }
         <section id="intro-start-screen" style="display:none" aria-label="星辰之路開始畫面">
             <video id="intro-start-video" src="./玩法介紹影片.mp4" autoplay muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback controlslist="nodownload noplaybackrate nofullscreen noremoteplayback"></video>
             <div id="intro-start-content">
-                <img id="intro-start-logo" src="./pct/logo-game.webp" alt="星辰之路 Logo">
+                <img id="intro-start-logo" src="./pct/logo.webp" alt="星辰之路 Logo">
                 <img id="intro-start-title" src="./pct/標準字.webp" alt="星辰之路">
                 <button id="intro-start-button" type="button"><span>開始</span><span class="start-button-orange">遊</span><span>戲</span></button>
             </div>
@@ -3562,7 +3562,7 @@ img { max-width:100%; }
             <div class="credits-gap credits-gap-thanks"></div>
             <div class="credits-title credits-title-thanks">感謝遊玩！</div>
             <div class="credits-brand-row">
-                <img src="./pct/logo-game.webp" alt="星辰之路 Logo">
+                <img src="./pct/logo.webp" alt="星辰之路 Logo">
                 <img src="./pct/標準字.webp" alt="星辰之路標準字">
             </div>
         </div>
@@ -3633,7 +3633,7 @@ img { max-width:100%; }
                 "./pct/4熱情星.webp",
                 "./pct/Biu.webp",
                 "./pct/Gmail.webp",
-                "./pct/logo-game.webp",
+                "./pct/logo.webp",
                 "./pct/paper.webp",
                 "./pct/pen1.webp",
                 "./pct/pen2.webp",
@@ -13252,7 +13252,7 @@ overlay.style.cssText = "position:fixed;left:"+rect.left+"px;top:"+rect.top+"px;
                         try { video.load(); } catch (error) { finish(false); }
                     });
                     // Logo、標準字與背景影片同步載入；影片可播放後才結束開始介面的載入流程。
-                    preloadImages(["./pct/logo-game.webp", "./pct/標準字.webp"], error => {
+                    preloadImages(["./pct/logo.webp", "./pct/標準字.webp"], error => {
                         if (error) console.warn("[開始介面] Logo／標準字載入略有延遲：", error);
                         if (loadingPercent) loadingPercent.textContent = "背景影片載入中...";
                         const bar = document.getElementById("progress-bar");
