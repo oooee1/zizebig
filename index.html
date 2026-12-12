@@ -4068,7 +4068,7 @@ img { max-width:100%; }
         text: "",
         background: "好奇星草叢",
         comicGroup: "curious-1-first",
-        comicImages: ["./1漫畫/1好奇星-1-第一張.webp"],
+        comicImages: ["./pct/漫畫背景.webp", "./1漫畫/1好奇星-1-第一張.webp"],
         // 漫畫模式：不設定 speaker，不顯示對話框、角色立繪與角色名字。
         nextId: 4
     },
@@ -19804,13 +19804,7 @@ body.opening-comic-controls #game-container > #skip-btn img{
 </style>
 
 
-<style id="fix-curiosity-first-comic-and-name-confirm-20261212">
-/* 好奇星第一組漫畫與後續漫畫共用相同舞台底色，避免第一張露出不同底色。 */
-#game-container #comic-box:not(.opening-comic-active) {
-  background: #fff !important;
-  background-color: #fff !important;
-}
-/* 名字確認按鈕：黃色實心填滿，文字維持清楚可讀。 */
+<style id="fix-name-confirm-button-20261212">
 #askname-item .ask-btn {
   background: #FFD52A !important;
   background-color: #FFD52A !important;
