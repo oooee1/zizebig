@@ -19802,3 +19802,22 @@ body.opening-comic-controls #game-container > #skip-btn img{
  #my-choice-result-button{font-size:clamp(102px,calc(24vw - 58px),202px)!important;}
 }
 </style>
+
+
+<style id="fix-curiosity-first-comic-and-name-confirm-20261212">
+/* 好奇星第一組漫畫與後續漫畫共用相同舞台底色，避免第一張露出不同底色。 */
+#game-container #comic-box:not(.opening-comic-active) {
+  background: #fff !important;
+  background-color: #fff !important;
+}
+/* 名字確認按鈕：黃色實心填滿，文字維持清楚可讀。 */
+#askname-item .ask-btn {
+  background: #FFD52A !important;
+  background-color: #FFD52A !important;
+  background-image: none !important;
+  color: #000 !important;
+  -webkit-text-fill-color: #000 !important;
+  border-color: #FFD52A !important;
+  opacity: 1 !important;
+}
+</style>
