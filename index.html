@@ -19862,13 +19862,20 @@ body.opening-comic-controls #game-container > #skip-btn img{
 </style>
 
 <style id="result-desktop-balanced-section-shift-20261228">
-/* 電腦版結果頁：職業以前的內容下移30px；適合職業起的區塊上移30px。手機與繼續遊戲按鈕不受影響。 */
+/* 電腦版結果頁分區位移：明確涵蓋主標、星球名稱、關鍵字、標語及每個特質／優劣勢區塊；職業區整組上移。 */
 @media (min-width:901px) and (pointer:fine){
  #personality-result-screen #personality-result-copy > :not(.result-secondary):not(.result-continue):not(.result-disclaimer){
-  translate:0 100px!important;
+  translate:0 220px!important;
+ }
+ #personality-result-screen #personality-result-copy > .result-primary,
+ #personality-result-screen #personality-result-copy > .result-english,
+ #personality-result-screen #personality-result-copy > .result-name,
+ #personality-result-screen #personality-result-copy > .result-keywords,
+ #personality-result-screen #personality-result-copy > .result-tagline{
+  translate:0 220px!important;
  }
  #personality-result-screen #personality-result-copy > .result-secondary{
-  translate:-4px -260px!important;
+  translate:0 -520px!important;
  }
 }
 </style>
