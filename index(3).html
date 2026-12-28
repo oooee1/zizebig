@@ -11015,7 +11015,7 @@ function positionResultTextElements(layers,copy){
      // 電腦版職業區上移150px：直接修正 JS 計算出的 top，避免被 inline !important 蓋掉。
      const careerBaseLeft=(copy.clientWidth-careerWidth)/2;
      const careerBaseTop=(imageRect.top-copyRect.top+(textBounds.y+textBounds.height)*scaleY-15)/responsiveScale+40;
-     career.style.setProperty("left",(careerBaseLeft-1)+"px","important");
+     career.style.setProperty("left",(careerBaseLeft-2)+"px","important");
      career.style.setProperty("top",(careerBaseTop-37)+"px","important");
     }
     career.style.setProperty("translate","none","important");
@@ -11084,9 +11084,9 @@ function compactResultPosterToVisibleBottom(layers,copy){
   visibleBottom=Math.max(visibleBottom,bounds?item.top+(bounds.y+bounds.height)*scale:item.bottom);
  });
  if(copy){
-  Array.from(copy.children).forEach(el=>{
-   // 職業區獨立移動，不參與海報底部高度計算，避免連帶改變繼續遊戲的位置。
-   if(el.classList.contains("result-secondary"))return;
+  // 只有底部的繼續遊戲與警語可延伸海報高度；上方標題、說明與職業區不參與，
+  // 避免調整星球名稱或上方文字時，反過來縮放底圖、紙張及底部標語。
+  copy.querySelectorAll(":scope > .result-continue, :scope > .result-disclaimer").forEach(el=>{
    const r=el.getBoundingClientRect();
    if(r.width>0&&r.height>0)visibleBottom=Math.max(visibleBottom,r.bottom-rect.top);
   });
@@ -11560,6 +11560,18 @@ function openPersonalityResultCore(first,second){
   copy.querySelectorAll(":scope > .result-english").forEach(el=>{
    el.style.setProperty("position","relative","important");
    el.style.setProperty("top",first==="好奇星"?"400px":"396px","important");
+   el.style.setProperty("translate","none","important");
+  });
+ }else{
+  // 電腦版星球名稱與英文標題直接寫入 inline !important，避免舊版多組 CSS top/translate 規則互相覆蓋。
+  copy.querySelectorAll(":scope > .result-name").forEach(el=>{
+   el.style.setProperty("position","relative","important");
+   el.style.setProperty("top","523px","important");
+   el.style.setProperty("translate","none","important");
+  });
+  copy.querySelectorAll(":scope > .result-english").forEach(el=>{
+   el.style.setProperty("position","relative","important");
+   el.style.setProperty("top","521px","important");
    el.style.setProperty("translate","none","important");
   });
  }
