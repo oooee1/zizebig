@@ -11132,7 +11132,7 @@ function positionResultTextElements(layers,copy){
      const careerBaseLeft=(copy.clientWidth-careerWidth)/2;
      const careerBaseTop=(imageRect.top-copyRect.top+(textBounds.y+textBounds.height)*scaleY-15)/responsiveScale+40;
      career.style.setProperty("left",(careerBaseLeft+3)+"px","important");
-     career.style.setProperty("top",(careerBaseTop+135)+"px","important");
+     career.style.setProperty("top",(careerBaseTop-45)+"px","important");
     }
     career.style.setProperty("translate","none","important");
    }
@@ -19862,20 +19862,19 @@ body.opening-comic-controls #game-container > #skip-btn img{
 </style>
 
 <style id="result-desktop-balanced-section-shift-20261228">
-/* 電腦版結果頁分區位移：明確涵蓋主標、星球名稱、關鍵字、標語及每個特質／優劣勢區塊；職業區整組上移。 */
+/* 電腦版結果頁分區位置統一由 top 控制，避開舊版 translate:none 與多組 top 規則互相抵銷。 */
 @media (min-width:901px) and (pointer:fine){
- #personality-result-screen #personality-result-copy > :not(.result-secondary):not(.result-continue):not(.result-disclaimer){
-  translate:0 220px!important;
+ #personality-result-screen #personality-result-copy > .result-belongs-heading{
+  position:absolute!important;top:132px!important;translate:none!important;
  }
- #personality-result-screen #personality-result-copy > .result-primary,
- #personality-result-screen #personality-result-copy > .result-english,
- #personality-result-screen #personality-result-copy > .result-name,
- #personality-result-screen #personality-result-copy > .result-keywords,
- #personality-result-screen #personality-result-copy > .result-tagline{
-  translate:0 220px!important;
+ #personality-result-screen #personality-result-copy > .result-english{
+  position:relative!important;top:529px!important;translate:none!important;
  }
- #personality-result-screen #personality-result-copy > .result-secondary{
-  translate:0 -520px!important;
+ #personality-result-screen #personality-result-copy > .result-name{
+  position:relative!important;top:499px!important;translate:none!important;
+ }
+ #personality-result-screen #personality-result-copy > :not(.result-belongs-heading):not(.result-english):not(.result-name):not(.result-secondary):not(.result-continue):not(.result-disclaimer){
+  position:relative!important;top:528px!important;translate:none!important;
  }
 }
 </style>
