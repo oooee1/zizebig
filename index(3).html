@@ -11005,7 +11005,7 @@ function positionResultTextElements(layers,copy){
       (window.matchMedia("(pointer:coarse)").matches && window.innerWidth<=1200);
     // 手機保留目前已接近正確的位置；電腦恢復透明尾端裁切前的舊定位基準。
     if(isMobileResultLayout){
-     const careerShiftX=7.5;
+     const careerShiftX=4.5;
      const careerShiftY=35;
      const careerBaseLeft=(copy.clientWidth-careerWidth)/2;
      const careerBaseTop=(imageRect.top-copyRect.top+(textBounds.y+textBounds.height)*scaleY-15)/responsiveScale+40;
@@ -11015,7 +11015,7 @@ function positionResultTextElements(layers,copy){
      // 電腦版職業區上移150px：直接修正 JS 計算出的 top，避免被 inline !important 蓋掉。
      const careerBaseLeft=(copy.clientWidth-careerWidth)/2;
      const careerBaseTop=(imageRect.top-copyRect.top+(textBounds.y+textBounds.height)*scaleY-15)/responsiveScale+40;
-     career.style.setProperty("left",(careerBaseLeft+3)+"px","important");
+     career.style.setProperty("left",careerBaseLeft+"px","important");
      career.style.setProperty("top",(careerBaseTop+135)+"px","important");
     }
     career.style.setProperty("translate","none","important");
@@ -11408,7 +11408,7 @@ function openPersonalityResultCore(first,second){
  const englishRemainder=englishRaw.slice(1);
  const englishTitleWithLargeInitial=first==="好奇星"?englishTitle:'<span class="result-letter-raised">'+englishRaw.charAt(0)+'</span>'+(first==="爽快星"?englishRemainder.replace(/OUS/i,'<span class="result-title-second-color">OUS</span>'):first==="同情星"?englishRemainder.replace(/ABLE/i,'<span class="result-title-second-color">ABLE</span>'):first==="熱情星"?englishRemainder.replace(/XTRA/i,'<span class="result-title-second-color">XTRA</span>'):englishRemainder);
  const chineseTitle=first==="爽快星"?'<span class="result-title-second-color">爽</span>快<span class="result-title-second-color">星</span>':first==="同情星"?'同<span class="result-title-second-color">情</span>星':first==="熱情星"?'熱<span class="result-title-second-color">情</span>星':first==="好奇星"?'好<span class="result-focus-mark">奇</span>星':first;
- let html='<p class="result-belongs-heading">'+belongsHeadingHtml+'</p><div class="result-english'+(first==="好奇星"?' result-english-curiosity':'')+'">'+(first==="好奇星"?d.english.replace("OPENNESS",'<span class="result-letter-raised">O</span>PENNESS').replace("EXPERIENCE",'<span class="result-letter-raised">E</span>XPERIENCE').replace("TO",'<span class="result-focus-mark">T<span class="result-letter-raised">O</span></span>'):englishTitleWithLargeInitial)+'</div><h1 class="result-name'+(first==="好奇星"?' result-name-curiosity':'')+'">'+chineseTitle+'</h1><div class="result-keywords'+(first==="好奇星"?' result-keywords-curiosity':'')+'">'+d.keys.map(k=>'<span style="--highlight-color:'+(primaryColor)+'">'+k+'</span>').join("")+'</div><p class="result-tagline">'+replace(d.tagline)+'</p>';
+ let html='<div class="result-english'+(first==="好奇星"?' result-english-curiosity':'')+'">'+(first==="好奇星"?d.english.replace("OPENNESS",'<span class="result-letter-raised">O</span>PENNESS').replace("EXPERIENCE",'<span class="result-letter-raised">E</span>XPERIENCE').replace("TO",'<span class="result-focus-mark">T<span class="result-letter-raised">O</span></span>'):englishTitleWithLargeInitial)+'</div><h1 class="result-name'+(first==="好奇星"?' result-name-curiosity':'')+'">'+chineseTitle+'</h1><div class="result-keywords'+(first==="好奇星"?' result-keywords-curiosity':'')+'">'+d.keys.map(k=>'<span style="--highlight-color:'+(primaryColor)+'">'+k+'</span>').join("")+'</div><p class="result-tagline">'+replace(d.tagline)+'</p>';
  if(first==="好奇星"){
   const curiosityBreaks=(value)=>replace(value).replace(/可能性。/g,"可能性。<br>").replace(/好奇，/g,"好奇，<br>").replace(/方式。/g,"方式。<br>").replace(/可能性！/g,"可能性！<br>");
   const curiosityMark=(value,terms)=>{let out=value;terms.forEach(term=>{out=out.split(term).join('<span class="result-highlight" style="--highlight-color:'+primaryColor+'">'+term+'</span>');});return out;};
@@ -16518,7 +16518,7 @@ body.comic-scene-active #game-container > .player-svg{display:none!important;vis
 <style id="result-save-preview-and-share-20261113">#personality-result-screen #personality-result-save{
   gap:1px!important;
   padding:3px 4px!important;
-  transform:translateX(-50%) scale(1.6)!important;
+  transform:translateX(-50%) scale(2.4)!important;
 }#personality-result-screen #personality-result-save img{
   width:1.45em!important;height:1.45em!important;
 }
@@ -16529,7 +16529,7 @@ body.comic-scene-active #game-container > .player-svg{display:none!important;vis
     bottom:calc(92px + env(safe-area-inset-bottom))!important;
   }
 }#personality-result-screen #personality-result-save:active{
-  transform:translate(-50%,1px) scale(1.6)!important;
+  transform:translate(-50%,1px) scale(2.4)!important;
 }#personality-result-screen #personality-result-save{
   isolation:isolate!important;overflow:visible!important;
   background:transparent!important;pointer-events:auto!important;
@@ -16893,7 +16893,7 @@ window.addEventListener("click",function(event){
 }#personality-result-screen #personality-result-save{
  position:fixed!important;left:50%!important;
  bottom:calc(92px + env(safe-area-inset-bottom))!important;
- transform:translateX(-50%) scale(1.6)!important;
+ transform:translateX(-50%) scale(2.4)!important;
  z-index:2147483005!important;
 }
 </style>
@@ -17407,10 +17407,10 @@ body.opening-comic-controls #game-container #skip-btn{z-index:2147483649}#intro-
 /* 桌機保存結果按鈕縮小；手機版尺寸不變。 */
 @media (min-width:901px) and (pointer:fine){#personality-result-screen #personality-result-save{
     font-size:clamp(22px,3vw,48px)!important;
-    transform:translateX(-50%) scale(.82)!important;
+    transform:translateX(-50%) scale(1.23)!important;
     transform-origin:center bottom!important;
   }#personality-result-screen #personality-result-save:active{
-    transform:translate(-50%,1px) scale(.82)!important;
+    transform:translate(-50%,1px) scale(1.23)!important;
   }
 }#result-preview-share-overlay .result-preview-close{
   right:58px!important;top:-6px!important;
@@ -17668,7 +17668,7 @@ body.opening-comic-controls #game-container #skip-btn{z-index:2147483649}#intro-
 #personality-result-screen #personality-result-copy .result-career-intro .result-career-intro-next{
   font-size:1em!important;
 }#personality-result-screen #personality-result-copy{
-  --result-disclaimer-shift-y:-155px!important;
+  --result-disclaimer-shift-y:-145px!important;
 }
 </style>
 
