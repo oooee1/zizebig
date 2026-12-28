@@ -12353,7 +12353,11 @@ function openPersonalityResult(first,second){
                 </div>
             `;
             overlay.querySelector("#game-notice-message").textContent = message;
-            const close = () => overlay.remove();
+            const close = () => {
+            overlay.remove();
+            const mailGamePage = document.getElementById("page1");
+            if (mailGamePage) mailGamePage.classList.remove("mail-skip-confirm-open");
+        };
             overlay.querySelector("#game-notice-close").addEventListener("click", close);
             overlay.addEventListener("click", event => {
                 if (event.target === overlay) close();
@@ -12445,6 +12449,11 @@ function openPersonalityResult(first,second){
 
     // 跳過按鈕：先詢問玩家，確認後才跳到下一個計分問題。
     function skipToOption() {
+        // 送信分類小遊戲彈出跳過確認時，暫時隱藏舊版角色立繪與分類標題。
+        const mailGamePage = document.getElementById("page1");
+        if (mailGamePage && mailGamePage.classList.contains("mail-game-mode")) {
+            mailGamePage.classList.add("mail-skip-confirm-open");
+        }
         const existing = document.getElementById("skip-confirm-overlay");
         if (existing) {
             existing.style.display = "flex";
@@ -19834,5 +19843,15 @@ body.opening-comic-controls #game-container > #skip-btn img{
 #game-container #page1.wire-game-mode #wire-game-dialogue,
 #game-container #page1.wire-game-mode #wire-game-dialogue * {
     font-weight: 700 !important;
+}
+</style>
+
+
+<style id="mail-game-skip-confirm-hide-legacy-art-20261228">
+/* 爽快星送信小遊戲按下「跳過劇情」時，背景只保留遊戲場景，不顯示舊版小爽快星與舊版分類標題。 */
+#page1.mail-game-mode.mail-skip-confirm-open #爽快星開心,
+#page1.mail-game-mode.mail-skip-confirm-open #mail-game-rule {
+    display: none !important;
+    visibility: hidden !important;
 }
 </style>
