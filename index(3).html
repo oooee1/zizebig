@@ -15437,28 +15437,13 @@ window.savePersonalityResultImage=async function(){
  }
 }
 /* 漸層只由保存結果按鈕的 ::before 繪製；海報底部不再疊第二層。 */
-#personality-result-screen #personality-result-poster::after{
- content:none!important;
- display:none!important;
-}
+
 @media (max-width:900px), (pointer:coarse) and (max-width:1200px){
  #personality-result-screen #personality-result-save{
   isolation:isolate!important;
   overflow:visible!important;
  }
- #personality-result-screen #personality-result-save::before{
-  content:""!important;
-  display:block!important;
-  position:absolute!important;
-  left:50%!important;
-  bottom:-58px!important;
-  width:calc(62.5vw - 15px)!important;
-  height:calc(100vh - 24px)!important;
-  transform:translateX(-50%)!important;
-  background:linear-gradient(to top,#fff 0%,rgba(255,255,255,.82) 30%,rgba(255,255,255,.42) 65%,rgba(255,255,255,0) 100%)!important;
-  z-index:0!important;
-  pointer-events:none!important;
- }
+ 
  #personality-result-screen #personality-result-save::after{
   z-index:1!important;
  }
@@ -15493,19 +15478,7 @@ window.savePersonalityResultImage=async function(){
  overflow:visible!important;
  background:transparent!important;
 }
-#personality-result-screen #personality-result-save::before{
- content:""!important;
- display:block!important;
- position:absolute!important;
- left:50%!important;
- bottom:calc(100% - 8px)!important;
- width:100vw!important;
- height:55vh!important;
- transform:translateX(-50%)!important;
- background:linear-gradient(to bottom,rgba(255,255,255,0) 0%,rgba(255,255,255,.38) 55%,rgba(255,255,255,.88) 82%,#fff 100%)!important;
- z-index:0!important;
- pointer-events:none!important;
-}
+
 #personality-result-screen #personality-result-save::after{
  content:""!important;
  position:absolute!important;
@@ -16303,14 +16276,7 @@ body.comic-scene-active #game-container > #對話框,body.comic-scene-active #ga
   font-size:1em!important;
 }
 /* 保存結果後方漸層加重，範圍不變。 */
-#personality-result-screen #personality-result-save::before{
-  background:linear-gradient(to top,
-    #fff 0%,
-    rgba(255,255,255,.99) 28%,
-    rgba(255,255,255,.94) 62%,
-    rgba(255,255,255,.38) 86%,
-    rgba(255,255,255,0) 100%)!important;
-}
+
 /* 測驗標語只往下 5px。 */
 #personality-result-screen #personality-result-copy{
   --result-disclaimer-shift-y:-150px!important;
@@ -17803,19 +17769,12 @@ body.comic-scene-active #game-container > #對話框,body.comic-scene-active #ga
   transform:translate(-50%,1px) scale(1.6)!important;
 }
 /* 漸層固定跟隨保存按鈕；用獨立底色層確保漸層永遠在按鈕底色與文字後方。 */
-#personality-result-screen::after{content:none!important;display:none!important}
+
 #personality-result-screen #personality-result-save{
   isolation:isolate!important;overflow:visible!important;
   background:transparent!important;pointer-events:auto!important;
 }
-#personality-result-screen #personality-result-save::before{
-  content:""!important;position:absolute!important;
-  left:50%!important;bottom:-35px!important;
-  width:min(40vw,400px)!important;height:100px!important;
-  transform:translateX(-50%)!important;
-  background:linear-gradient(to top,#fff 0%,rgba(255,255,255,.82) 30%,rgba(255,255,255,.42) 65%,rgba(255,255,255,0) 100%)!important;
-  z-index:0!important;pointer-events:none!important;
-}
+
 #personality-result-screen #personality-result-save::after{
   content:""!important;position:absolute!important;inset:0!important;
   background:#F6B800!important;z-index:1!important;pointer-events:none!important;
@@ -18163,20 +18122,9 @@ body.comic-scene-active #game-container > #對話框,body.comic-scene-active #ga
 /* 漸層只留在「保存結果」按鈕後方，不覆蓋整個桌面。
    電腦限制在視窗內；手機依螢幕寬度延伸至左右近滿版。 */
 #personality-result-screen::before{content:none!important;display:none!important}
-#personality-result-screen #personality-result-save::before{
- content:""!important;display:block!important;position:absolute!important;
- left:50%!important;bottom:-35px!important;
- width:min(calc(62.5vw - 15px),250px)!important;height:100px!important;
- transform:translateX(-50%)!important;
- background:linear-gradient(to top,#fff 0%,rgba(255,255,255,.82) 30%,rgba(255,255,255,.42) 65%,rgba(255,255,255,0) 100%)!important;
- z-index:0!important;pointer-events:none!important;
-}
+
 @media (max-width:900px), (pointer:coarse) and (max-width:1200px){
- #personality-result-screen #personality-result-save::before{
-  width:calc(62.5vw - 15px)!important;
-  height:calc(100vh - 24px)!important;
-  bottom:calc(-1 * (100vh - 24px) + 28px)!important;
- }
+ 
 }
 
 /* 再回收海報底部透明空白，連同版面高度一起縮短。 */
@@ -18291,24 +18239,10 @@ window.addEventListener("click",function(event){
 #personality-result-screen #personality-result-poster{
  position:relative!important;
 }
-#personality-result-screen #personality-result-screen-gradient{
- display:block!important;
-}
-#personality-result-screen #personality-result-poster::after{
- content:""!important;
- display:block!important;
- position:absolute!important;
- left:0!important;right:0!important;bottom:0!important;
- width:100%!important;height:300px!important;
- margin:0!important;
- z-index:2147483002!important;
- pointer-events:none!important;
- background:linear-gradient(to bottom,rgba(255,255,255,0) 0%,rgba(255,255,255,.3) 34%,rgba(255,255,255,.78) 72%,#fff 100%)!important;
-}
+
+
 @media (max-width:900px), (pointer:coarse) and (max-width:1200px){
- #personality-result-screen #personality-result-poster::after{
-  height:clamp(230px,40vh,420px)!important;
- }
+ 
 }
 /* 手機「結合……是……」在目前各自的字級基礎上再縮小1px。 */
 @media (max-width:900px), (pointer:coarse) and (max-width:1200px){
@@ -18345,7 +18279,7 @@ window.addEventListener("click",function(event){
 
 <style id="result-final-gradient-and-career-position-20261115">
 /* 漸層只保留保存結果按鈕後方的漸層，關閉海報底部重複的第二層。 */
-#personality-result-screen #personality-result-poster::after{content:none!important;display:none!important}
+
 </style>
 
 <style id="opening-comic-controls-and-result-responsive-fix-20261116">
@@ -18381,21 +18315,10 @@ body.opening-comic-controls #skip-btn{
  pointer-events:auto!important;
 }
 /* 漸層直接以結果頁視窗寬度定位，左右邊緣精準貼齊螢幕，並提高白色濃度。 */
-#personality-result-screen::after{
- content:""!important;display:block!important;position:fixed!important;
- left:0!important;right:0!important;bottom:0!important;
- width:100vw!important;height:16vh!important;max-height:180px!important;
- margin:0!important;transform:none!important;
- pointer-events:none!important;z-index:13!important;
- background:linear-gradient(to bottom,
-  rgba(255,255,255,0) 0%,
-  rgba(255,255,255,.48) 35%,
-  rgba(255,255,255,.88) 68%,
-  #fff 100%)!important;
-}
-#personality-result-screen #personality-result-save::before{content:none!important;display:none!important}
+
+
  @media (max-width:900px), (pointer:coarse) and (max-width:1200px){
-  #personality-result-screen::after{height:16vh!important;max-height:180px!important}
+  
  }
  #personality-result-screen #personality-result-copy > .result-secondary{
   display:block!important;box-sizing:border-box!important;max-width:100%!important;white-space:normal!important;
@@ -18593,20 +18516,8 @@ body > #developer-tools-panel button{
 }
 
 /* 白色底部漸層與保存按鈕使用相同淡出狀態。 */
-#personality-result-screen::after{
- content:"";
- position:fixed;
- left:0;right:0;bottom:0;
- height:38vh;max-height:360px;
- pointer-events:none;
- z-index:2147483004;
- background:linear-gradient(to bottom,rgba(255,255,255,0) 0%,rgba(255,255,255,.42) 42%,rgba(255,255,255,.84) 72%,#fff 100%);
- opacity:1;visibility:visible;
- transition:opacity .45s ease,visibility .45s ease;
-}
-#personality-result-screen.at-scroll-end::after{
- opacity:0;visibility:hidden;
-}
+
+
 #personality-result-screen #personality-result-save{z-index:2147483005!important}
 </style>
 
@@ -18898,10 +18809,7 @@ body.opening-comic-controls #game-container #skip-btn{z-index:2147483649}
  #result-preview-share-overlay .result-preview-close{right:58px!important}
 }
 /* 保存圖片後方的白色漸層加強。 */
-#personality-result-screen #personality-result-save::before{
- bottom:-42px!important;width:min(48vw,440px)!important;height:118px!important;
- background:linear-gradient(to top,#fff 0%,rgba(255,255,255,.96) 30%,rgba(255,255,255,.68) 62%,rgba(255,255,255,0) 100%)!important;
-}
+
 /* 測驗標語大幅上移。 */
 #personality-result-screen #personality-result-copy{--result-disclaimer-shift-y:-60px!important}
 /* 片尾星球背景音樂曲目略縮小，烏賊那段文字略放大。 */
@@ -18996,10 +18904,7 @@ body.opening-comic-controls #game-container #skip-btn{z-index:2147483649}
   }
 }
 /* 漸層寬度限制在遊戲舞台寬度內，桌機不再延伸到舞台外。 */
-#personality-result-screen #personality-result-save::before{
-  width:min(100vw,430px)!important;
-  max-width:100%!important;
-}
+
 /* 分享視窗叉叉左移 8px、上移 6px，並補足字形外框避免轉角缺口。 */
 #result-preview-share-overlay .result-preview-close{
   right:58px!important;top:-6px!important;
@@ -19348,10 +19253,7 @@ body.opening-comic-controls #game-container #skip-btn{
   font-size:1em!important;
 }
 /* 保存結果後方的白色漸層再加重一點，保留原本範圍與按鈕位置。 */
-#personality-result-screen #personality-result-save::before{
-  background:linear-gradient(to top,#fff 0%,rgba(255,255,255,.99) 28%,rgba(255,255,255,.82) 62%,rgba(255,255,255,0) 100%)!important;
-  height:132px!important;
-}
+
 /* 測驗標語只比目前位置往下 5px。 */
 #personality-result-screen #personality-result-copy{
   --result-disclaimer-shift-y:-155px!important;
