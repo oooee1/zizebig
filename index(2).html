@@ -19904,8 +19904,18 @@ body.opening-comic-controls #game-container > #skip-btn img{
     content: none !important;
     display: none !important;
 }
-/* 測驗結果警語相較原設定往下移 10px。 */
+/* 復原警語位置，回到原本 -155px；不改動「我的選擇」。 */
 #personality-result-screen #personality-result-copy {
-    --result-disclaimer-shift-y: -145px !important;
+    --result-disclaimer-shift-y: -155px !important;
+}
+/* 徹底關閉結果頁所有曾繪製白色漸層的偽元素；保存按鈕本體與黃色底色保留。 */
+#personality-result-screen::before,
+#personality-result-screen::after,
+#personality-result-screen #personality-result-poster::before,
+#personality-result-screen #personality-result-poster::after,
+#personality-result-screen #personality-result-save::before {
+    content: none !important;
+    display: none !important;
+    background: none !important;
 }
 </style>
