@@ -14649,7 +14649,6 @@ function toggleBGM(btnEl) {
     background: #000;
     color: #fff;
     font-family: 'Dela Gothic One', sans-serif;
-    font-size: clamp(16px, calc(6.2vw - 22px), 54px);
     line-height: 1.25;
     letter-spacing: .04em;
     white-space: nowrap;
@@ -14666,7 +14665,6 @@ function toggleBGM(btnEl) {
     #my-choice-result-button {
         bottom: 10%;
         padding: 22px 52px 26px;
-        font-size: clamp(78px, calc(12vw - 22px), 128px);
         line-height: 1.2;
         letter-spacing: .025em;
     }
@@ -14675,7 +14673,6 @@ function toggleBGM(btnEl) {
     #my-choice-result-button {
         bottom: 7%;
         padding: 10px 22px 12px;
-        font-size: clamp(12px, calc(9vw - 22px), 34px);
     }
 }
 </style>
@@ -17203,20 +17200,6 @@ body.comic-scene-active #game-container > #對話框,body.comic-scene-active #ga
 
 
 <style id="user-fixes-20261110">
-/* 「我的選擇」文字在原本縮小7px的基礎上，再縮小10px；只改字級，不改按鈕位置、底色與內距。 */
-#my-choice-result-button {
-  font-size: clamp(1px, calc(6.2vw - 39px), 37px) !important;
-}
-@media (min-width:901px) and (pointer:fine){
-  #my-choice-result-button {
-    font-size: clamp(61px, calc(12vw - 39px), 111px) !important;
-  }
-}
-@media (max-width: 600px) {
-  #my-choice-result-button {
-    font-size: clamp(1px, calc(9vw - 39px), 17px) !important;
-  }
-}
 /* 載入文字使用一般字重，不影響進度百分比或其他遊戲文字。 */
 #loading-screen .loading-message {
   font-weight: 400 !important;
@@ -17290,7 +17273,7 @@ body.comic-scene-active #game-container > #對話框,body.comic-scene-active #ga
 
 
 <style id="result-requested-fixes-20261110">
-@media (max-width:600px){#my-choice-result-button{font-size:clamp(30px,calc(9vw + 4px),44px)!important;padding:12px 26px 15px!important;}}
+@media (max-width:600px){#my-choice-result-button{padding:12px 26px 15px!important;}}
 
 #personality-result-screen #personality-result-copy .result-trait-heading{translate:6px 0!important;}
 @media (min-width:901px) and (pointer:fine){#personality-result-screen #personality-result-copy .result-career-intro{font-size:calc(clamp(16px,calc(4.2cqw + 3px),20px) + 4px)!important;}}
@@ -18126,17 +18109,8 @@ body.comic-scene-active #game-container > #對話框,body.comic-scene-active #ga
 </style>
 
 <style id="result-followup-fixes-20261115">
-/* 「我的選擇」：電腦字級縮小10px、手機字級放大10px；按鈕不使用圓角。 */
+/* 「我的選擇」按鈕維持方角；字級統一由檔案末端的單一規則控制。 */
 #my-choice-result-button{border-radius:0!important}
-@media (min-width:901px) and (pointer:fine){
- #my-choice-result-button{font-size:clamp(51px,calc(12vw - 29px),101px)!important}
-}
-@media (min-width:601px) and (max-width:768px){
- #my-choice-result-button{font-size:clamp(11px,calc(6.2vw - 29px),47px)!important}
-}
-@media (max-width:600px){
- #my-choice-result-button{font-size:clamp(40px,calc(9vw + 14px),54px)!important}
-}
 
 /* 移除「屬於（）的星球是：」上方造成白線的遮罩偽元素。 */
 #personality-result-screen #personality-result-copy .result-belongs-heading::before{
@@ -19864,12 +19838,6 @@ body.opening-comic-controls #game-container > #skip-btn img{
 }
 </style>
 
-<style id="desktop-my-choice-double-size-and-result-direct-download-20261130">
-/* 桌機「我的選擇」字級放大兩倍；手機樣式完全不受影響。 */
-@media (min-width:901px) and (pointer:fine){
- #my-choice-result-button{font-size:clamp(102px,calc(24vw - 58px),202px)!important;}
-}
-</style>
 
 
 <style id="fix-name-confirm-button-20261212">
@@ -19910,13 +19878,33 @@ body.opening-comic-controls #game-container > #skip-btn img{
 </style>
 
 
-<style id="index2-requested-adjustments-20261228">
-/* 副本專用：移除最終結果保存按鈕後方的白色漸層。 */
+<style id="index2-final-clean-overrides-20261228">
+/* 我的選擇：只在此處統一控制字級，避免舊版規則互相覆蓋。 */
+#my-choice-result-button {
+    border-radius: 0 !important;
+}
+@media (min-width: 901px) and (pointer: fine) {
+    /* 桌機比原本放大兩倍的版本明顯縮小，並略小於先前原始尺寸。 */
+    #my-choice-result-button {
+        font-size: clamp(44px, calc(10vw - 24px), 88px) !important;
+    }
+}
+@media (min-width: 601px) and (max-width: 900px) {
+    #my-choice-result-button {
+        font-size: clamp(32px, calc(6.2vw + 2px), 48px) !important;
+    }
+}
+@media (max-width: 600px) {
+    #my-choice-result-button {
+        font-size: clamp(40px, calc(9vw + 14px), 54px) !important;
+    }
+}
+/* 移除最終結果保存按鈕後方的白色漸層。 */
 #personality-result-screen #personality-result-save::before {
     content: none !important;
     display: none !important;
 }
-/* 副本專用：測驗結果警語相較原設定往下移 10px。 */
+/* 測驗結果警語相較原設定往下移 10px。 */
 #personality-result-screen #personality-result-copy {
     --result-disclaimer-shift-y: -145px !important;
 }
