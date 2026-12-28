@@ -15436,14 +15436,11 @@ window.savePersonalityResultImage=async function(){
   translate:none!important;
  }
 }
-/* 漸層只由保存結果按鈕的 ::before 繪製；海報底部不再疊第二層。 */
-
 @media (max-width:900px), (pointer:coarse) and (max-width:1200px){
  #personality-result-screen #personality-result-save{
   isolation:isolate!important;
   overflow:visible!important;
  }
- 
  #personality-result-screen #personality-result-save::after{
   z-index:1!important;
  }
@@ -15478,7 +15475,6 @@ window.savePersonalityResultImage=async function(){
  overflow:visible!important;
  background:transparent!important;
 }
-
 #personality-result-screen #personality-result-save::after{
  content:""!important;
  position:absolute!important;
@@ -16275,8 +16271,6 @@ body.comic-scene-active #game-container > #對話框,body.comic-scene-active #ga
 #personality-result-screen #personality-result-copy .result-career-intro .result-career-intro-next{
   font-size:1em!important;
 }
-/* 保存結果後方漸層加重，範圍不變。 */
-
 /* 測驗標語只往下 5px。 */
 #personality-result-screen #personality-result-copy{
   --result-disclaimer-shift-y:-150px!important;
@@ -17768,13 +17762,10 @@ body.comic-scene-active #game-container > #對話框,body.comic-scene-active #ga
 #personality-result-screen #personality-result-save:active{
   transform:translate(-50%,1px) scale(1.6)!important;
 }
-/* 漸層固定跟隨保存按鈕；用獨立底色層確保漸層永遠在按鈕底色與文字後方。 */
-
 #personality-result-screen #personality-result-save{
   isolation:isolate!important;overflow:visible!important;
   background:transparent!important;pointer-events:auto!important;
 }
-
 #personality-result-screen #personality-result-save::after{
   content:""!important;position:absolute!important;inset:0!important;
   background:#F6B800!important;z-index:1!important;pointer-events:none!important;
@@ -18122,9 +18113,7 @@ body.comic-scene-active #game-container > #對話框,body.comic-scene-active #ga
 /* 漸層只留在「保存結果」按鈕後方，不覆蓋整個桌面。
    電腦限制在視窗內；手機依螢幕寬度延伸至左右近滿版。 */
 #personality-result-screen::before{content:none!important;display:none!important}
-
 @media (max-width:900px), (pointer:coarse) and (max-width:1200px){
- 
 }
 
 /* 再回收海報底部透明空白，連同版面高度一起縮短。 */
@@ -18208,6 +18197,11 @@ window.addEventListener("click",function(event){
  z-index:2147483005!important;
 }
 </style>
+<script id="result-save-gradient-viewport-20261115">
+/* 舊版獨立漸層節點已改由海報 ::after 繪製，避免節點定位與捲動容器脫節。 */
+(function(){const remove=()=>document.getElementById("result-save-gradient-viewport")?.remove();if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",remove,{once:true});else remove();})();
+</script>
+
 <style id="result-desktop-trait-label-mobile-fix-20261115">
 /* 電腦版「屬於…的特質」標籤沿用手機版的純文字處理：取消複製自段落的描邊／陰影，只保留原本電腦版字級、背景、內距與位置。 */
 @media (min-width:901px) and (pointer:fine){
@@ -18239,10 +18233,7 @@ window.addEventListener("click",function(event){
 #personality-result-screen #personality-result-poster{
  position:relative!important;
 }
-
-
 @media (max-width:900px), (pointer:coarse) and (max-width:1200px){
- 
 }
 /* 手機「結合……是……」在目前各自的字級基礎上再縮小1px。 */
 @media (max-width:900px), (pointer:coarse) and (max-width:1200px){
@@ -18278,8 +18269,6 @@ window.addEventListener("click",function(event){
 
 
 <style id="result-final-gradient-and-career-position-20261115">
-/* 漸層只保留保存結果按鈕後方的漸層，關閉海報底部重複的第二層。 */
-
 </style>
 
 <style id="opening-comic-controls-and-result-responsive-fix-20261116">
@@ -18314,11 +18303,7 @@ body.opening-comic-controls #skip-btn{
  z-index:2147483649;visibility:visible!important;opacity:1!important;
  pointer-events:auto!important;
 }
-/* 漸層直接以結果頁視窗寬度定位，左右邊緣精準貼齊螢幕，並提高白色濃度。 */
-
-
  @media (max-width:900px), (pointer:coarse) and (max-width:1200px){
-  
  }
  #personality-result-screen #personality-result-copy > .result-secondary{
   display:block!important;box-sizing:border-box!important;max-width:100%!important;white-space:normal!important;
@@ -18514,10 +18499,6 @@ body > #developer-tools-panel button{
   translate:0 -150px!important;
  }
 }
-
-/* 白色底部漸層與保存按鈕使用相同淡出狀態。 */
-
-
 #personality-result-screen #personality-result-save{z-index:2147483005!important}
 </style>
 
@@ -18808,8 +18789,6 @@ body.opening-comic-controls #game-container #skip-btn{z-index:2147483649}
 @media (max-width:900px), (pointer:coarse) and (max-width:1200px){
  #result-preview-share-overlay .result-preview-close{right:58px!important}
 }
-/* 保存圖片後方的白色漸層加強。 */
-
 /* 測驗標語大幅上移。 */
 #personality-result-screen #personality-result-copy{--result-disclaimer-shift-y:-60px!important}
 /* 片尾星球背景音樂曲目略縮小，烏賊那段文字略放大。 */
@@ -18903,8 +18882,6 @@ body.opening-comic-controls #game-container #skip-btn{z-index:2147483649}
     transform:translate(-50%,1px) scale(.82)!important;
   }
 }
-/* 漸層寬度限制在遊戲舞台寬度內，桌機不再延伸到舞台外。 */
-
 /* 分享視窗叉叉左移 8px、上移 6px，並補足字形外框避免轉角缺口。 */
 #result-preview-share-overlay .result-preview-close{
   right:58px!important;top:-6px!important;
@@ -19252,8 +19229,6 @@ body.opening-comic-controls #game-container #skip-btn{
 #personality-result-screen #personality-result-copy .result-career-intro .result-career-intro-next{
   font-size:1em!important;
 }
-/* 保存結果後方的白色漸層再加重一點，保留原本範圍與按鈕位置。 */
-
 /* 測驗標語只比目前位置往下 5px。 */
 #personality-result-screen #personality-result-copy{
   --result-disclaimer-shift-y:-155px!important;
@@ -19765,6 +19740,14 @@ body.opening-comic-controls #game-container > #skip-btn img{
   max-height:55%!important;
 }
 </style>
+
+<style id="desktop-my-choice-double-size-and-result-direct-download-20261130">
+/* 桌機「我的選擇」字級放大兩倍；手機樣式完全不受影響。 */
+@media (min-width:901px) and (pointer:fine){
+ #my-choice-result-button{font-size:clamp(102px,calc(24vw - 58px),202px)!important;}
+}
+</style>
+
 
 <style id="fix-name-confirm-button-20261212">
 /* 名字確認按鈕沿用跳過劇情「確定」按鈕的橘黃色。 */
