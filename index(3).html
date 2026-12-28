@@ -11015,7 +11015,7 @@ function positionResultTextElements(layers,copy){
      // 電腦版職業區上移150px：直接修正 JS 計算出的 top，避免被 inline !important 蓋掉。
      const careerBaseLeft=(copy.clientWidth-careerWidth)/2;
      const careerBaseTop=(imageRect.top-copyRect.top+(textBounds.y+textBounds.height)*scaleY-15)/responsiveScale+40;
-     career.style.setProperty("left",(careerBaseLeft-3)+"px","important");
+     career.style.setProperty("left",(careerBaseLeft-1)+"px","important");
      career.style.setProperty("top",(careerBaseTop-37)+"px","important");
     }
     career.style.setProperty("translate","none","important");
@@ -18089,7 +18089,7 @@ body.opening-comic-controls #game-container > #skip-btn img{
   position:relative!important;top:521px!important;translate:none!important;
  }
  #personality-result-screen #personality-result-copy > .result-name{
-  position:relative!important;top:507px!important;translate:none!important;
+  position:relative!important;top:523px!important;translate:none!important;
  }
  #personality-result-screen #personality-result-copy > :not(.result-belongs-heading):not(.result-english):not(.result-name):not(.result-secondary):not(.result-continue):not(.result-disclaimer){
   position:relative!important;top:528px!important;translate:none!important;
