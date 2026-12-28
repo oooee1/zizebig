@@ -11131,7 +11131,7 @@ function positionResultTextElements(layers,copy){
      // 電腦版職業區上移150px：直接修正 JS 計算出的 top，避免被 inline !important 蓋掉。
      const careerBaseLeft=(copy.clientWidth-careerWidth)/2;
      const careerBaseTop=(imageRect.top-copyRect.top+(textBounds.y+textBounds.height)*scaleY-15)/responsiveScale+40;
-     career.style.setProperty("left",(careerBaseLeft-2)+"px","important");
+     career.style.setProperty("left",(careerBaseLeft-1)+"px","important");
      career.style.setProperty("top",(careerBaseTop-37)+"px","important");
     }
     career.style.setProperty("translate","none","important");
@@ -11682,12 +11682,12 @@ function openPersonalityResultCore(first,second){
   // 電腦版星球名稱與英文標題直接寫入 inline !important，避免舊版多組 CSS top/translate 規則互相覆蓋。
   copy.querySelectorAll(":scope > .result-name").forEach(el=>{
    el.style.setProperty("position","relative","important");
-   el.style.setProperty("top","523px","important");
+   el.style.setProperty("top","518px","important");
    el.style.setProperty("translate","none","important");
   });
   copy.querySelectorAll(":scope > .result-english").forEach(el=>{
    el.style.setProperty("position","relative","important");
-   el.style.setProperty("top","521px","important");
+   el.style.setProperty("top","516px","important");
    el.style.setProperty("translate","none","important");
   });
  }
@@ -18952,11 +18952,11 @@ body.opening-comic-controls #game-container #skip-btn{z-index:2147483649}
 @media (min-width:901px) and (pointer:fine){
   #personality-result-screen #personality-result-save{
     font-size:clamp(22px,3vw,48px)!important;
-    transform:translateX(-50%) scale(.82)!important;
+    transform:translateX(-50%) scale(1.35)!important;
     transform-origin:center bottom!important;
   }
   #personality-result-screen #personality-result-save:active{
-    transform:translate(-50%,1px) scale(.82)!important;
+    transform:translate(-50%,1px) scale(1.35)!important;
   }
 }
 /* 漸層寬度限制在遊戲舞台寬度內，桌機不再延伸到舞台外。 */
