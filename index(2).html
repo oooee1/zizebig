@@ -19,7 +19,9 @@
     <meta name="twitter:description" content="穿梭於各顆星球，發現屬於你的性格。">
     <meta name="twitter:image" content="https://oooee1.github.io/zizebig/pct/%E5%A5%BD%E5%A5%87%E6%98%9F%E8%88%94.webp?v=2">
     <title>《 星辰之路》——情境式性格測驗</title>
-    <style>:root{
+    <style>
+        /* 固定使用淺色配色，避免裝置深色模式自動改變遊戲介面 */
+        :root {
             color-scheme: only light;
         }
 
@@ -30,17 +32,23 @@
             font-weight: 400;
             font-style: normal;
             font-display: swap;
-        }*{
+        }
+
+        * {
             user-select: none;
             -webkit-user-select: none;
             box-sizing: border-box;
-        }img{
+        }
+
+        /* 防止手機長按遊戲圖片時跳出「儲存照片／影像」選單 */
+        img {
             -webkit-touch-callout: none;
             -webkit-user-select: none;
             user-select: none;
             -webkit-user-drag: none;
-        }html,
-body{
+        }
+
+        html, body {
             margin: 0;
             padding: 0;
             width: 100%;
@@ -51,7 +59,9 @@ body{
             justify-content: center;
             align-items: center;
             font-family: Arial, sans-serif;
-        }#game-container{
+        }
+
+        #game-container {
             position: relative;
             width: min(100vw, 430px);
             height: 100vh;
@@ -63,12 +73,18 @@ body{
             touch-action: manipulation;
         }
 
-        @media (min-width: 500px) and (min-height: 500px) {#game-container{
+        @media (min-width: 500px) and (min-height: 500px) {
+            #game-container {
                 border-radius: 0;
                 border: 0;
                 height: 90vh;
             }
-        }#loading-screen{
+        }
+
+        /* ------------------------------------------
+           📱 1. 載入畫面
+           ------------------------------------------ */
+        #loading-screen {
             position: fixed!important;
             top: 0; left: 0;
             width: 100vw; height: 100vh; height: 100dvh;
@@ -82,7 +98,9 @@ body{
             align-items: center;
             gap: 15px;
             z-index: 999999;
-        }.progress-container{
+        }
+
+        .progress-container {
             width: 70%;
             max-width: 250px;
             /* background: #222; */
@@ -91,35 +109,48 @@ body{
             display: flex;
             flex-direction: column;
             align-items: center;
-        }#progress-bar{
+        }
+
+        #progress-bar {
             height: 12px;
             background: #62c6ff;
             width: 0%;
             border-radius: 999px;
             transition: width 0.3s;
-        }#page1{
+        }
+
+        /* ------------------------------------------
+           🖼️ 2. 舞台與角色立繪
+           ------------------------------------------ */
+        #page1 {
             position: absolute;
             top: 0; left: 0;
             width: 100%; height: 100%;
             z-index: 100;
-        }.背景圖,
-.背景,
-.CG圖{
+        }
+
+        .背景圖, .背景, .CG圖 {
     position: absolute;
     width: 100%;
     height: 100%;
     overflow: hidden; /* 防止搖晃時出現滾動條 */
-}.背景圖 img,
-.背景 img,
-.CG圖 img{
+}
+
+.背景圖 img, .背景 img, .CG圖 img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-}#背景{ z-index: 0; }.CG圖{ z-index: 2; }.CG圖.cg-square-image{
+}
+
+/* CG 圖以背景襯底；正方形 CG 保持比例並置中顯示。 */
+#背景 { z-index: 0; }
+.CG圖 { z-index: 2; }
+.CG圖.cg-square-image {
     display: flex;
     align-items: center;
     justify-content: center;
-}.CG圖.cg-square-image img{
+}
+.CG圖.cg-square-image img {
     position: absolute;
     left: 50%;
     top: 50%;
@@ -129,7 +160,10 @@ body{
     max-height: 82%;
     object-fit: contain;
     transform: translate(-50%, -50%);
-}#背景 img{
+}
+
+/* 模式專用背景加深，保留原圖構圖與細節。 */
+#背景 img {
     filter: brightness(0.45);
 }
         /* 修改原本的 @keyframes shake */
@@ -140,7 +174,10 @@ body{
   60% { transform: scale(1.05) translate(-8px, -3px) rotate(-0.5deg); }
   80% { transform: scale(1.05) translate(8px, 3px) rotate(0.5deg); }
   100% { transform: scale(1) translate(0, 0) rotate(0deg); }
-}.is-shaking{
+}
+
+/* 搖晃套用時 */
+.is-shaking {
   animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both !important;
 }
 /* 「碰!!!一大下」強烈撞擊動畫 */
@@ -153,74 +190,119 @@ body{
   60% { transform: scale(1.06) translate(-10px, 5px) rotate(-1deg); }
   80% { transform: scale(1.05) translate(5px, -3px) rotate(0.5deg); }
   100% { transform: scale(1) translate(0, 0) rotate(0deg); filter: brightness(1); }
-}.bg-impact-shake{
+}
+
+/* 撞擊動畫 Class (只加在背景容器) */
+.bg-impact-shake {
   animation: heavyImpact 0.4s cubic-bezier(.36,.07,.19,.97) both !important;
-}.角色圖{
+}
+        .角色圖 {
             z-index: 10;
             display: none;
-        }.角色圖 img{
+        }
+
+        .角色圖 img {
             filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 2px rgba(255, 255, 255, 1)) drop-shadow(0 0 1px rgba(255, 255, 255, 1.5));
-        }.全星辰{
+        }
+
+        .全星辰 {
             z-index: 5;
             width: 110%;
             position: absolute;
             right: -20%;
             bottom: 18px;
             display: none;
-        }.全星辰 img{ width: 160%; height: auto; }#page1 #question-title,
-#page1 #對話文本,
-#page1 .拼圖選項文字,
-#page1 .選項按鈕{
+        }
+
+        .全星辰 img { width: 160%; height: auto; }
+        /* 所有手動換行標記 //n 轉成換行後，讓題目標題、拼圖文字與一般選項都真的換行。 */
+        #page1 #question-title,
+        #page1 #對話文本,
+        #page1 .拼圖選項文字,
+        #page1 .選項按鈕 {
             white-space: pre-line;
-        }#星辰思考{
+        }
+
+
+        #星辰思考 {
             width: 100%;
             /* right: -5%; */
             bottom: 70px;
-        }.全好奇星{
+        }
+
+        .全好奇星 {
             position: absolute;
             left: -12%;
             bottom: 180px;
             width: 90%;
-        }#page1 .角色圖.全好奇星{ translate: 0 -7px; }.全好奇星 img{ width: 135%; height: auto; }#路人好奇星張嘴{
+        }
+
+        /* 好奇星所有立繪統一往上移 7px；使用獨立 translate，不覆蓋原有動畫與 transform。 */
+        #page1 .角色圖.全好奇星 { translate: 0 -7px; }
+
+        .全好奇星 img { width: 135%; height: auto; }
+        
+        #路人好奇星張嘴 {
             position: absolute;
             left: 0px;
             bottom: 190px;
             width: 95%;
-        }#一群好奇星{
+        }
+        #一群好奇星 {
             position: absolute;
             left: 10px;
             bottom: 205px;
             width: 95%;
-        }.全同情星,
-.全爽快星,
-.全熱情星{
+        }
+        /* 同情星、爽快星、熱情星與好奇星共用相同的基本位置 */
+        .全同情星,
+        .全爽快星,
+        .全熱情星 {
             position: absolute !important;
             left: -12% !important;
             bottom: 180px !important;
             width: 90% !important;
-        }.全同情星 img{
+        }
+
+        .全同情星 img {
             width: 135% !important; /* 尺寸與好奇星一致 */
             max-width: none !important;
             height: auto !important;
-        }#page1 .角色圖.全同情星{
+        }
+
+        /* 同情星整體稍微往右；感動立繪保留原本圖片大小 */
+        #page1 .角色圖.全同情星 {
             transform: translate(28px, -24px) !important;
-        }#page1 .角色圖.全同情星:not(#同情星感動) img{
+        }
+
+        #page1 .角色圖.全同情星:not(#同情星感動) img {
             width: 78% !important; /* 一般同情星立繪 */
             max-width: none !important;
             height: auto !important;
-        }#page1 .角色圖.全同情星#同情星感動 img{
+        }
+
+        /* 感動立繪也統一尺寸，避免吃到共用的 135% 而比其他表情大很多 */
+        #page1 .角色圖.全同情星#同情星感動 img {
             width: 78% !important;
             max-width: none !important;
             height: auto !important;
-        }#page1.同情星顫抖哭 .角色圖.全同情星 img{
+        }
+
+        /* 同情星哭泣三階段：85.3 顫抖哭、85.34 大哭、86 爆哭。
+           每一幕都由 page1 的場景 class 控制，離開 86 後自動恢復原本立繪尺寸。 */
+        #page1.同情星顫抖哭 .角色圖.全同情星 img {
             width: 78% !important;
             transform-origin: 50% 85%;
             animation: sympathy-tremble-cry 0.42s ease-in-out infinite !important;
-        }#page1.同情星大哭 .角色圖.全同情星 img{
+        }
+
+        #page1.同情星大哭 .角色圖.全同情星 img {
             width: 92% !important;
             transform-origin: 50% 85%;
             animation: sympathy-big-cry 0.34s ease-in-out infinite !important;
-        }#page1.同情星爆哭 .角色圖.全同情星 img{
+        }
+
+        #page1.同情星爆哭 .角色圖.全同情星 img {
             width: 104% !important;
             transform-origin: 50% 85%;
             animation: sympathy-explosive-cry 0.24s linear infinite !important;
@@ -249,100 +331,157 @@ body{
             40% { transform: scale(1.20) rotate(-4.5deg) translate(6px, 3px); }
             60% { transform: scale(1.15) rotate(3.5deg) translate(-5px, 2px); }
             80% { transform: scale(1.18) rotate(-3.5deg) translate(5px, -2px); }
-        }.全爽快星 img{
+        }
+
+        /* 爽快星所有立繪放大 3%，維持原本的垂直位置 */
+        .全爽快星 img {
             width: 145% !important;
             height: auto !important;
-        }#爽快星慌張{
+        }
+
+        /* 只有爽快星慌張立繪往右移 5% */
+        #爽快星慌張 {
             left: -7% !important;
-        }.全熱情星 img{
+        }
+
+        .全熱情星 img {
             width: 135% !important;
             height: auto !important;
-        }#page1 .角色圖.全熱情星{
+        }
+
+        /* 熱情星所有立繪往右 5px、往下 12px；戴上王冠的立繪另外微幅放大並往下移 22px */
+        #page1 .角色圖.全熱情星 {
             bottom: 174px !important;
             transform: translate(5px, 12px);
-        }#page1 #熱情星戴上王冠{
+        }
+
+        #page1 #熱情星戴上王冠 {
             bottom: 157px !important;
             transform: translate(8px, 56px) scale(0.82) !important;
             transform-origin: top left;
-        }#page1 #熱情星思考,
-#page1 #熱情星崩潰,
-#page1 #熱情星尷尬{
+        }
+
+        /* 熱情星思考、崩潰、尷尬完全沿用一般熱情星的位置與尺寸 */
+        #page1 #熱情星思考,
+        #page1 #熱情星崩潰,
+        #page1 #熱情星尷尬 {
             left: -12% !important;
             bottom: 174px !important;
             width: 90% !important;
             transform: translate(5px, 12px) !important;
-        }#page1 #熱情星思考 img,
-#page1 #熱情星崩潰 img,
-#page1 #熱情星尷尬 img{
+        }
+
+        #page1 #熱情星思考 img,
+        #page1 #熱情星崩潰 img,
+        #page1 #熱情星尷尬 img {
             width: 135% !important;
             max-width: none !important;
             height: auto !important;
-        }#page1 #大臣,
-#page1 #大臣閉眼{
+        }
+
+        /* 大臣立繪稍微往左、往下 */
+        #page1 #大臣,
+        #page1 #大臣閉眼 {
             transform: translate(-10px, 10px) !important;
-        }#page1 #憤怒的居民,
-#page1 #煩躁的居民{
+        }
+
+        /* 憤怒、煩躁的居民立繪稍微往下移 */
+        #page1 #憤怒的居民,
+        #page1 #煩躁的居民 {
             bottom: 170px !important;
-        }#page1 .角色圖.全居民{
+        }
+
+/* 爸爸、媽媽所有表情立繪縮小一點，並維持原本下移 30px 的位置。 */
+        /* 居民與大臣立繪，沿用一般角色尺寸與圖層。 */
+        #page1 .角色圖.全居民 {
             position: absolute;
             left: -12%;
             bottom: 180px;
             width: 90%;
-        }#page1 .角色圖.全居民 img{
+        }
+        #page1 .角色圖.全居民 img {
             width: 135%;
             height: auto;
-        }#page1.scene-residents-163 .name-npc{
+        }
+
+        /* 爽快星第 163 幕「居民們」：立繪縮小約 1.4 倍，稍微往左、往下 */
+        #page1.scene-residents-163 .name-npc {
             fill: #88fdf8 !important;
-        }#page1.scene-residents-163 #居民們{
+        }
+        #page1.scene-residents-163 #居民們 {
             transform: translate(-24px, 22px) scale(1.3) !important;
             transform-origin: bottom left;
-        }#page1 .角色圖.全爸媽{
+        }
+
+
+        #page1 .角色圖.全爸媽 {
             transform: translateY(10px) scale(0.9);
             transform-origin: bottom center;
         }
 
         /* 電腦版父母立繪再往下移一些，手機版維持原設定 */
-        @media (min-width: 769px) {#page1 .角色圖.全爸媽{
+        @media (min-width: 769px) {
+            #page1 .角色圖.全爸媽 {
                 transform: translateY(15px) scale(0.9);
             }
         }
 
         /* 螢幕高度較短／比例較小的裝置：父母立繪往上移一點，避免位置太低 */
-        @media (max-height: 760px), (max-aspect-ratio: 9/16) {#page1 .角色圖.全爸媽{
+        @media (max-height: 760px), (max-aspect-ratio: 9/16) {
+            #page1 .角色圖.全爸媽 {
                 transform: translateY(-21px) scale(0.9);
             }
-        }.modal-pop-in{
+        }
+
+        /* 💡 輸入框容器專用動畫 Class */
+.modal-pop-in {
   /* 💡 縮短時間至 0.4s，並使用強烈回彈的貝茲曲線 */
   animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards !important;
   
   /* 確保動畫從中心點彈出 */
   transform-origin: center center; 
-}.slide-in-right{ animation: slideInFromRight 0.4s ease-out forwards; }
+}
+
+        /* 🎭 角色動態特效 */
+        .slide-in-right { animation: slideInFromRight 0.4s ease-out forwards; }
         @keyframes slideInFromRight {
             0% { transform: translateX(30px); opacity: 0; }
             100% { transform: translateX(0); opacity: 1; }
-        }.scared-bounce{ animation: scareJump 0.4s ease-out; }
+        }
+
+        .scared-bounce { animation: scareJump 0.4s ease-out; }
         @keyframes scareJump {
             0%, 100% { transform: translateY(0) scale(1); }
             30% { transform: translateY(-25px) scale(0.95, 1.05); }
             60% { transform: translateY(0) scale(1.05, 0.95); }
-        }.curious-pop,
-.curious-bounce,
-.curious-wiggle{ display: block !important; }.curious-pop img{ animation: curiousPop 0.35s ease-out both !important; transform-origin: bottom center; }
+        }
+
+        /* 好奇星動畫改套在圖片本身，避免角色容器的定位 transform（含 !important）蓋掉動畫。 */
+        .curious-pop,
+        .curious-bounce,
+        .curious-wiggle { display: block !important; }
+
+        .curious-pop img { animation: curiousPop 0.35s ease-out both !important; transform-origin: bottom center; }
         @keyframes curiousPop {
             0%, 100% { transform: translateY(0) scale(1); }
             50% { transform: translateY(-15px) scale(0.98, 1.05); }
-        }.curious-bounce img{ animation: curiousBounce 0.5s ease-out both !important; transform-origin: bottom center; }
+        }
+
+        .curious-bounce img { animation: curiousBounce 0.5s ease-out both !important; transform-origin: bottom center; }
         @keyframes curiousBounce {
             0%, 100% { transform: translateY(0); }
             30% { transform: translateY(-20px); }
             60% { transform: translateY(-8px); }
-        }.curious-wiggle img{ animation: curiousWiggle 0.5s ease-in-out both !important; transform-origin: bottom center; }
+        }
+
+        .curious-wiggle img { animation: curiousWiggle 0.5s ease-in-out both !important; transform-origin: bottom center; }
         @keyframes curiousWiggle {
             0%, 100% { transform: rotate(0deg); }
             25% { transform: rotate(-6deg); }
             75% { transform: rotate(6deg); }
-        }.nod-head{ animation: headNod 0.4s ease-in-out; }
+        }
+
+        .nod-head { animation: headNod 0.4s ease-in-out; }
         @keyframes headNod {
             0%, 100% { transform: translateY(0); }
             50% { transform: translateY(10px); }
@@ -399,17 +538,25 @@ body{
   70%  { transform: translateY(-12px) scale(0.98, 1.02); } /* 順勢小跳 */
   85%  { transform: translateY(0) scale(1.02, 0.98); }   /* 再次落地 */
   100% { transform: translateY(0) scale(1, 1); }          /* 恢復完美原狀 */
-}.anim-excited,
+}
+
+/* 動畫只作用在立繪圖片，不動角色容器的位置／transform。
+   這樣不會被角色定位用的 !important 覆蓋，動畫結束也能保留 forwards 的最終姿勢。 */
+.anim-excited,
 .anim-bounce,
 .anim-sway,
 .anim-depress,
-.anim-cry{
+.anim-cry {
   display: block !important;
   animation: none !important;
-}.anim-excited img{
+}
+
+.anim-excited img {
   animation: excited-bounce-smooth 0.8s ease-out forwards !important;
   transform-origin: bottom center;
-}.anim-bounce img{
+}
+
+.anim-bounce img {
   animation: bounce-once 0.8s ease-in-out forwards !important;
   transform-origin: bottom center;
 }
@@ -420,16 +567,24 @@ body{
   55% { opacity: 1; transform: translateY(-8px) scale(1.12); }
   76% { transform: translateY(3px) scale(0.96); }
   100% { opacity: 1; transform: translateY(0) scale(1); }
-}#一群好奇星.cotton-group-pop-in img{
+}
+#一群好奇星.cotton-group-pop-in img {
   animation: cotton-group-pop-in 0.58s cubic-bezier(0.2, 0.8, 0.25, 1) both !important;
   transform-origin: bottom center;
-}.anim-sway img{
+}
+
+.anim-sway img {
   animation: sway-once 1s ease-in-out forwards !important;
   transform-origin: bottom center;
-}.anim-depress img{
+}
+
+.anim-depress img {
   animation: depress-down 1.2s ease-out forwards !important;
   transform-origin: bottom center;
-}.anim-panicked img{
+}
+
+/* 爽快星慌張：更焦急的連續急抖，帶一點慌亂的上下晃動 */
+.anim-panicked img {
   animation: panicked-rush 0.9s cubic-bezier(.36,.07,.19,.97) 1 both !important;
   transform-origin: bottom center;
 }
@@ -445,23 +600,34 @@ body{
   72% { transform: translate(4px, 1px) rotate(2.5deg); }
   82% { transform: translate(-2px, 0) rotate(-1.5deg); }
   92% { transform: translate(2px, 0) rotate(1deg); }
-}.anim-cry img{
+}
+
+.anim-cry img {
   animation: cry-once 0.6s ease-in-out forwards !important;
   transform-origin: center center;
-}.anim-passion-fire img{
+}
+
+
+        /* 熱情星專屬動畫：火焰眼睛更有活力；戴皇冠時更開心、更有慶祝感。 */
+.anim-passion-fire img {
   animation: passion-flame-energy 0.95s ease-in-out 1 !important;
   transform-origin: bottom center;
-}#page1 #熱情星噴{
+}
+ 
+/* 熱情星噴：置中放大，像力量瞬間爆發般登場 */
+#page1 #熱情星噴 {
   left: 50% !important;
   bottom: 50% !important;
   width: 90% !important;
   transform: translate(-50%, 50%) !important;
   z-index: 20 !important;
-}#page1 #熱情星噴 img{
+}
+#page1 #熱情星噴 img {
   width: 165% !important;
   max-width: none !important;
   height: auto !important;
-}.anim-passion-spray img{
+}
+.anim-passion-spray img {
   animation: passion-spray-burst 1.75s cubic-bezier(.16,.82,.2,1) 1 both !important;
   transform-origin: center center;
 }
@@ -478,7 +644,10 @@ body{
   /* 最後柔和回彈，停回原位 */
   86% { opacity: 1; transform: translateY(-3px) scale(1.025, .99); }
   100% { opacity: 1; transform: translateY(0) scale(1); }
-}.anim-passion-normal img{
+}
+
+/* 熱情星一般立繪：小幅度的活力彈跳與俏皮的擠壓回彈，不再只是左右搖晃。 */
+.anim-passion-normal img {
   animation: passion-normal-energy 1.05s cubic-bezier(.2,.75,.25,1) 1 both !important;
   transform-origin: bottom center;
 }
@@ -495,7 +664,8 @@ body{
   45% { transform: translateY(-17px) rotate(2deg) scale(0.96, 1.08); }
   65% { transform: translateY(-3px) rotate(-1.5deg) scale(1.05, 0.97); }
   82% { transform: translateY(-10px) rotate(1.5deg) scale(0.98, 1.03); }
-}.anim-crowned-king img{
+}
+.anim-crowned-king img {
   animation: crowned-king-celebrate 0.85s ease-in-out 1 !important;
   transform-origin: bottom center;
 }
@@ -505,7 +675,14 @@ body{
   42% { transform: translateY(-26px) rotate(3deg) scale(0.94, 1.09); }
   60% { transform: translateY(-4px) rotate(-2deg) scale(1.06, 0.96); }
   78% { transform: translateY(-15px) rotate(2deg) scale(0.98, 1.04); }
-}.dialog-wrapper{
+}
+
+/* ------------------------------------------
+   💬 3. 對話框與名字（外框共用底色融合）
+   ------------------------------------------ */
+
+/* 1. 包裹容器：定位整個對話框區域，並統一施加黑色外邊緣濾鏡 */
+.dialog-wrapper {
     position: absolute;
     bottom: 0;
     left: 0;
@@ -514,9 +691,14 @@ body{
     z-index: 999;
     pointer-events: none;
     /* 💡 已完全移除 filter: drop-shadow(...) */
-}.dialog-wrapper *{
+}
+
+.dialog-wrapper * {
     pointer-events: auto; /* 恢復子元素的點擊事件 */
-}#對話框{
+}
+
+/* 2. 對話框本體 */
+#對話框 {
     position: absolute;
     bottom: 0;
     left: 0;
@@ -531,11 +713,20 @@ body{
     
     clip-path: polygon(0% 0%, 100% 15%, 100% 100%, 0% 100%);
     z-index: 999;
-}#page1.hide-dialog #對話框,
+}
+
+
+
+/* 💡 新增這段：當對話框隱藏時，SVG 名字標籤也一併隱藏 */
+/* 💡 當 page1 被加上 hide-dialog 時，強制隱藏對話框與名字 SVG */
+#page1.hide-dialog #對話框,
 #page1.hide-dialog #對話框那條線,
-#page1.hide-dialog .player-svg{
+#page1.hide-dialog .player-svg {
     display: none !important;
-}#對話框那條線{
+}
+
+
+#對話框那條線 {
     position: absolute;
     top: auto;
     bottom: 0;
@@ -544,7 +735,10 @@ body{
     height: 10px;
     background-color: #ffb30f;
     z-index: 1099;
-}#dialogue-next-arrow{
+}
+
+/* 對話框右下角的推進箭頭；等待素材時切換成旋轉圓圈 */
+#dialogue-next-arrow {
     position: absolute;
     right: 24px;
     bottom: 22px;
@@ -555,9 +749,13 @@ body{
     filter: drop-shadow(1px 2px 0 #111);
     animation: dialogue-arrow-bob 0.9s ease-in-out infinite;
     pointer-events: none;
-}#page1.scene-assets-loading{
+}
+
+#page1.scene-assets-loading {
     pointer-events: none !important;
-}#page1.scene-assets-loading #dialogue-next-arrow{
+}
+
+#page1.scene-assets-loading #dialogue-next-arrow {
     width: 19px;
     height: 19px;
     bottom: 19px;
@@ -567,15 +765,25 @@ body{
     background: none;
     filter: drop-shadow(1px 2px 0 #111);
     animation: dialogue-loading-spin 0.75s linear infinite;
-}#page1.scene-assets-loading #dialogue-next-hint{
+}
+
+#page1.scene-assets-loading #dialogue-next-hint {
     display: block;
-}#page1.scene-assets-loading #dialogue-next-hint::after{
+}
+#page1.scene-assets-loading #dialogue-next-hint::after {
     content: '載入中…';
-}#page1.scene-assets-loading #dialogue-next-hint{
+}
+
+#page1.scene-assets-loading #dialogue-next-hint {
     font-size: 0;
-}#page1.scene-assets-loading #dialogue-next-hint::after{
+}
+#page1.scene-assets-loading #dialogue-next-hint::after {
     font-size: 13px;
-}#dialogue-next-hint{
+}
+
+
+
+#dialogue-next-hint {
     position: absolute;
     right: 50px;
     bottom: 17px;
@@ -591,9 +799,14 @@ body{
     white-space: nowrap;
     pointer-events: none;
     display: none;
-}#page1.show-dialogue-hint #dialogue-next-hint{
+}
+
+#page1.show-dialogue-hint #dialogue-next-hint {
     display: block;
-}#empty-scene-next-hint{
+}
+
+/* 無角色、無對話的純背景場景：動畫結束後顯示繼續提示 */
+#empty-scene-next-hint {
     position: absolute;
     right: 24px;
     bottom: 24px;
@@ -610,7 +823,8 @@ body{
     animation: empty-scene-hint-in 0.25s ease-out both;
     display: none;
     pointer-events: none;
-}#page1.show-empty-scene-hint #empty-scene-next-hint{ display: block; }
+}
+#page1.show-empty-scene-hint #empty-scene-next-hint { display: block; }
 @keyframes empty-scene-hint-in {
     from { opacity: 0; transform: translateY(5px); }
     to { opacity: 1; transform: translateY(0); }
@@ -620,9 +834,11 @@ body{
 @keyframes quiet-scene-transition {
     from { opacity: 0.35; }
     to { opacity: 1; }
-}.scene-transition-fade{
+}
+.scene-transition-fade {
     animation: quiet-scene-transition 0.42s ease-out both !important;
-}#page1.scene-content-transition{
+}
+#page1.scene-content-transition {
     animation: quiet-scene-transition 0.42s ease-out both !important;
 }
 
@@ -633,7 +849,10 @@ body{
 
 @keyframes dialogue-loading-spin {
     to { transform: rotate(360deg); }
-}.player-svg{
+}
+
+/* 3. SVG 名字定位：放在對話框左上方，與對話框交界融合 */
+.player-svg {
     position: absolute;
     top: 606px !important;
     left: 20px;
@@ -642,7 +861,10 @@ body{
     height: 70px;
     overflow: visible;
     z-index: 1000;           /* 名字蓋在對話框上方 */
-}.player-text{
+}
+
+/* 4. 名字文字樣式（移除獨立描邊，由外層 drop-shadow 統一處理） */
+.player-text {
     font-size: 50px;
     font-family: 'Dela Gothic One', Arial, sans-serif;
     display: none;        /* 預設隱藏 */
@@ -654,9 +876,50 @@ body{
     stroke-linecap: round;   /* 讓描邊端點變圓滑 */
 
     display: none;           /* 預設隱藏 */
-}.name-star{ fill: #ffab0f; }.name-curious{ fill: #88fdf8; }.name-curious-random-person{ fill: #88fdf8; }.name-curious-group{ fill: #88fdf8; }.name-refreshing{ fill: #c3ff9b; }.name-sympathy{ fill: #f2aeff; }.name-passionate{ fill: #ff8b8b; }.name-npc{ fill: #ffffff; }#page1.speaker-residents .name-npc{ fill: #ffcf70; }#page1.speaker-resident-angry .name-npc{ fill: #F06F91; }#page1.speaker-minister .name-npc{ fill: #A7DDD2; }#page1.speaker-startled .name-npc,
-#page1.speaker-panicked-scared .name-npc{ fill: #A88BE8; }#page1.speaker-panicked-no-mouth .name-npc{ fill: #A88BE8; }#page1.speaker-startled-prince .name-npc{ fill: #A8C95A; }#page1.speaker-startled .name-npc{ fill: #56B84A; }#page1.speaker-resident-panicked .name-npc{ fill: #168DE0; }#page1.speaker-resident-anxious .name-npc{ fill: #55C8B2; }#page1.speaker-resident-afraid .name-npc{ fill: #248A9A; }#page1.speaker-resident-a .name-npc,
-#page1.speaker-resident-b .name-npc{ fill: #ffcf70; }#page1.speaker-mom .name-npc{ fill: #DDBBC8; }#page1.speaker-dad .name-npc{ fill: #ACD1FC; }#page1.speaker-parents .name-npc{ fill: url(#parentNameGradient); }#page1.speaker-unknown .name-npc{ fill: #d6c8ff; }#page1.speaker-npc .name-npc{ display: block !important; }#page1.speaker-star .name-star{ display: block !important; }#page1.speaker-curious .name-curious{ display: block !important; }#page1.speaker-curious-random-person .name-curious-random-person{ display: block !important; }#page1.speaker-curious-group .name-curious-group{ display: block !important; }#page1.speaker-refreshing .name-refreshing{ display: block !important; }#page1.speaker-sympathy .name-sympathy{ display: block !important; }#page1.speaker-passion .name-passionate{ display: block !important; }#對話文本{
+}
+
+
+/* 角色顏色設定 */
+.name-star { fill: #ffab0f; }
+.name-curious { fill: #88fdf8; }
+.name-curious-random-person { fill: #88fdf8; }
+.name-curious-group { fill: #88fdf8; }
+.name-refreshing { fill: #c3ff9b; }
+.name-sympathy { fill: #f2aeff; }
+.name-passionate { fill: #ff8b8b; }
+
+/* 居民與 NPC 的名字顏色，依各自立繪／說話人名稱區分 */
+.name-npc { fill: #ffffff; }
+#page1.speaker-residents .name-npc { fill: #ffcf70; }
+#page1.speaker-resident-angry .name-npc { fill: #F06F91; } /* 憤怒的居民：偏紅粉 */
+#page1.speaker-minister .name-npc { fill: #A7DDD2; } /* 大臣：淺藍綠 */
+#page1.speaker-startled .name-npc,
+#page1.speaker-panicked-scared .name-npc { fill: #A88BE8; } /* 恐慌的居民：紫色 */
+#page1.speaker-panicked-no-mouth .name-npc { fill: #A88BE8; } /* 恐慌的居民沒有嘴巴：紫色 */
+#page1.speaker-startled-prince .name-npc { fill: #A8C95A; } /* 嚇到的居民看到王子：黃綠色 */
+#page1.speaker-startled .name-npc { fill: #56B84A; } /* 嚇到的居民：綠色 */
+#page1.speaker-resident-panicked .name-npc { fill: #168DE0; } /* 慌張的居民：互換後提高飽和度 */
+#page1.speaker-resident-anxious .name-npc { fill: #55C8B2; } /* 煩躁的居民：偏綠水藍 */
+#page1.speaker-resident-afraid .name-npc { fill: #248A9A; } /* 害怕的居民：互換後降低明度 */
+#page1.speaker-resident-a .name-npc,
+#page1.speaker-resident-b .name-npc { fill: #ffcf70; }
+#page1.speaker-mom .name-npc { fill: #DDBBC8; } /* 母親：比 D8BCC4 稍微粉一點 */
+#page1.speaker-dad .name-npc { fill: #ACD1FC; } /* 父親 */
+#page1.speaker-parents .name-npc { fill: url(#parentNameGradient); } /* 星辰父母：母親粉色漸層至父親藍色 */
+#page1.speaker-unknown .name-npc { fill: #d6c8ff; }
+#page1.speaker-npc .name-npc { display: block !important; }
+
+/* 5. 顯示與角色名稱匹配 */
+#page1.speaker-star .name-star { display: block !important; }
+#page1.speaker-curious .name-curious { display: block !important; }
+#page1.speaker-curious-random-person .name-curious-random-person { display: block !important; }
+#page1.speaker-curious-group .name-curious-group { display: block !important; }
+#page1.speaker-refreshing .name-refreshing { display: block !important; }
+#page1.speaker-sympathy .name-sympathy { display: block !important; }
+#page1.speaker-passion .name-passionate { display: block !important; }
+
+
+        #對話文本 {
             position: absolute;
             top: 35%;
             left: 8%;
@@ -673,7 +936,12 @@ body{
             word-break: break-word;
             overflow-y: auto;
             z-index: 10;
-        }#選項框{
+        }
+
+        /* ------------------------------------------
+           🔘 4. 100% 完全還原舊版「選項框與按鈕」CSS
+           ------------------------------------------ */
+        #選項框 {
             width: 100%;
             position: absolute;
             top: 40%;
@@ -694,11 +962,19 @@ body{
   font-weight: 400;
   font-style: normal;
   font-display: swap;
-  }*{
+  }
+
+
+    * {
         user-select: none;
         -webkit-user-select: none;
         box-sizing: border-box;
-    }.選項按鈕{
+    }
+
+    /* ... 其他 CSS ... */
+
+    /* 2. 選項按鈕樣式 */
+    .選項按鈕 {
         width: 90%;
         height: 55px;
         background-color: #232323;
@@ -716,11 +992,19 @@ body{
         z-index: 1000;
         /* 字型名稱必須與 @font-face 宣告的名稱完全一致 */
         font-family: 'CPTrans', sans-serif !important;
-    }.選項按鈕.small-text{
+    }
+        .選項按鈕.small-text {
             font-size: 14px;
-        }.選項按鈕:active{
+        }
+
+        .選項按鈕:active {
             transform: scale(0.98);
-        }.menu-container{
+        }
+
+        /* ------------------------------------------
+           🛠️ 5. 選單與問名字彈窗
+           ------------------------------------------ */
+.menu-container {
     position: absolute !important;
     top: 14px !important;
     left: 14px !important;
@@ -734,7 +1018,10 @@ body{
     align-items: center;
     gap: 12px;
     z-index: 200000;
-}#burger-menu{
+}
+
+/* 選單圖示：透明背景，保持在左上角 */
+#burger-menu {
     width: 58px;
     height: 58px;
     flex-shrink: 0;
@@ -745,12 +1032,17 @@ body{
     background: transparent !important;
     border: 0 !important;
     border-radius: 0 !important;
-}#burger-menu img{
+}
+
+#burger-menu img {
     width: 48px;
     height: 48px;
     object-fit: contain;
     pointer-events: none;
-}#menu-items-wrapper{
+}
+
+/* 音量圖示緊貼在選單圖示旁；預設展開 */
+#menu-items-wrapper {
     display: flex;
     gap: 10px;
     overflow: visible;
@@ -759,10 +1051,14 @@ body{
     transition: opacity 0.2s ease, max-width 0.25s ease;
     white-space: nowrap;
     align-items: center;
-}#menu-items-wrapper.open{
+}
+
+#menu-items-wrapper.open {
     max-width: 100px;
     opacity: 1;
-}.nav-item{
+}
+
+.nav-item {
     position: relative;
     background: transparent !important;
     color: white;
@@ -779,22 +1075,32 @@ body{
     transition: transform 0.16s ease, filter 0.16s ease;
     border: 0 !important;
     -webkit-tap-highlight-color: transparent;
-}.nav-item img{
+}
+
+.nav-item img {
     width: 54px;
     height: 54px;
     object-fit: contain;
     pointer-events: none;
     transition: transform 0.16s ease;
-}#burger-menu:active,
+}
+
+/* 按下時稍微縮小，放開後回彈 */
+#burger-menu:active,
 .nav-item:active,
-#skip-btn:active{
+#skip-btn:active {
     transform: scale(0.86);
     filter: brightness(1.25);
-}#burger-menu,
-#skip-btn{
+}
+
+#burger-menu,
+#skip-btn {
     transition: transform 0.16s ease, filter 0.16s ease;
     -webkit-tap-highlight-color: transparent;
-}#volume-btn.muted::after{
+}
+
+/* 靜音時以白色斜線劃過音量圖示，不加底色 */
+#volume-btn.muted::after {
     content: "";
     position: absolute;
     width: 62px;
@@ -811,7 +1117,10 @@ body{
 @keyframes mute-slash-in {
     from { opacity: 0; transform: translate(-50%, -50%) rotate(-45deg) scaleX(0.2); }
     to { opacity: 1; transform: translate(-50%, -50%) rotate(-45deg) scaleX(1); }
-}#skip-btn{
+}
+
+/* 跳過鍵固定在最右上角，尺寸稍微縮小 */
+#skip-btn {
     position: fixed!important;
     top:max(30px,calc(env(safe-area-inset-top) + 16px));
     right:128px;
@@ -825,41 +1134,59 @@ body{
     align-items: center;
     justify-content: center;
     cursor: pointer;
-}#skip-btn img{
+}
+
+#skip-btn img {
     width: 44px;
     height: 44px;
     object-fit: contain;
     pointer-events: none;
-}#game-container #menu-items-wrapper,
-#game-container #skip-btn{
+}
+
+/* 按選單圖示即可收回音量鍵與右上角跳過鍵 */
+#game-container #menu-items-wrapper,
+#game-container #skip-btn {
     opacity: 1;
     visibility: visible;
     transition: none !important;
-}#game-container.menu-collapsed #menu-items-wrapper,
-#game-container.menu-collapsed #skip-btn{
+}
+
+#game-container.menu-collapsed #menu-items-wrapper,
+#game-container.menu-collapsed #skip-btn {
     opacity: 0;
     pointer-events: none;
     visibility: hidden;
     transition: none !important;
-}#burger-menu,
+}
+
+/* 手機觸控時避免瀏覽器預設的白色點擊高亮 */
+#burger-menu,
 .nav-item,
-#skip-btn{
+#skip-btn {
     -webkit-tap-highlight-color: transparent !important;
     tap-highlight-color: transparent;
     outline: none;
-}#burger-menu:focus,
+}
+
+#burger-menu:focus,
 #burger-menu:focus-visible,
 .nav-item:focus,
 .nav-item:focus-visible,
 #skip-btn:focus,
-#skip-btn:focus-visible{
+#skip-btn:focus-visible {
     outline: none !important;
     box-shadow: none !important;
-}#burger-menu:active,
+}
+
+/* 保留按壓動畫，但不改變圖示顏色或亮度 */
+#burger-menu:active,
 .nav-item:active,
-#skip-btn:active{
+#skip-btn:active {
     filter: none !important;
-}#問名字{
+}
+
+
+    #問名字 {
     display: none;
     position: absolute;
     top: 0; 
@@ -871,10 +1198,15 @@ body{
     opacity: 0;
     /* 確保有設定 transition */
     transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-}#問名字.show-bg{
+}
+
+#問名字.show-bg {
     display: block !important;
     opacity: 1;
-}#askname-item{
+}
+
+/* 1. 彈窗預設隱藏與基礎樣式 */
+#askname-item {
     display: none;
     position: absolute;
     top: 45%;
@@ -901,11 +1233,14 @@ body{
 @keyframes dialog-card-pop-in {
     from { opacity: 0; transform: translateY(14px) scale(0.94); }
     to { opacity: 1; transform: translateY(0) scale(1); }
-}#問名字.show-bg{
+}
+#問名字.show-bg {
     animation: dialog-backdrop-fade-in 0.28s ease-out both;
-}#skip-confirm-overlay{
+}
+#skip-confirm-overlay {
     animation: dialog-backdrop-fade-in 0.28s ease-out both;
-}#skip-confirm-overlay .skip-card{
+}
+#skip-confirm-overlay .skip-card {
     animation: dialog-card-pop-in 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
@@ -921,25 +1256,46 @@ body{
         /* 歸位 */
         transform: translate(-50%, -50%) scale(1) translateZ(0);
     }
-}#askname-item.show{
+}
+
+/* 3. 顯示時套用（唯一宣告，避免被覆蓋） */
+#askname-item.show {
     display: block !important;
     animation: softPopIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
     will-change: transform, opacity;
-}.ask-title{ color: #fff; font-family: Arial, sans-serif; font-size: clamp(21px,5vw,27px); font-weight: bold; line-height: 1.5; margin: 0 0 18px 0; }.ask-row{ display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 10px; width: 100%; }.ask-input{ height: 44px; flex: 1; min-width: 0; box-sizing: border-box; padding: 0 10px; font-family: Arial, sans-serif; font-size: clamp(20px, 2.7vw, 25px); font-weight: bold; line-height: 1.25; text-align: center; border-radius: 10px; border: 2px solid #ffb30f; background: #fff; color: #000; box-shadow: none; appearance: none; -webkit-appearance: none; }.ask-input::placeholder{ color: #ccc; opacity: 1; font-size: 0.85em; }.ask-btn{ height: 44px; padding: 0 15px; font-family: Arial, sans-serif; font-size: 16px; font-weight: bold; cursor: pointer; background-color: #000; color: #fff; border: 2px solid #ffb30f; border-radius: 13px; box-shadow: none; }.ask-btn:active{ transform: translateY(2px); box-shadow: none; }
-        @media(max-width:420px) {#askname-item{ padding: 27px 18px 20px; } }#comic-box{
+}
+
+.ask-title { color: #fff; font-family: Arial, sans-serif; font-size: clamp(21px,5vw,27px); font-weight: bold; line-height: 1.5; margin: 0 0 18px 0; }
+        .ask-row { display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 10px; width: 100%; }
+        .ask-input { height: 44px; flex: 1; min-width: 0; box-sizing: border-box; padding: 0 10px; font-family: Arial, sans-serif; font-size: clamp(20px, 2.7vw, 25px); font-weight: bold; line-height: 1.25; text-align: center; border-radius: 10px; border: 2px solid #ffb30f; background: #fff; color: #000; box-shadow: none; appearance: none; -webkit-appearance: none; }
+        .ask-input::placeholder { color: #ccc; opacity: 1; font-size: 0.85em; }
+        .ask-btn { height: 44px; padding: 0 15px; font-family: Arial, sans-serif; font-size: 16px; font-weight: bold; cursor: pointer; background-color: #000; color: #fff; border: 2px solid #ffb30f; border-radius: 13px; box-shadow: none; }
+        .ask-btn:active { transform: translateY(2px); box-shadow: none; }
+        @media(max-width:420px) { #askname-item { padding: 27px 18px 20px; } }
+/* --------------------------------------------------
+   1. 容器：專職「絕對置中」（絕不寫 transform 動畫）
+-------------------------------------------------- */
+#comic-box {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   z-index: 100;
   pointer-events: none;
-}#comic-box.comic-slide-up{
+}
+
+/* 進入時，整個畫布從目前對話框下方滑上來，覆蓋在對話之上。 */
+#comic-box.comic-slide-up {
   animation: comicSlideUp 0.65s cubic-bezier(0.2, 0.75, 0.25, 1) both;
-}#comic-box.opening-comic-active{
+}
+#comic-box.opening-comic-active {
   position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;
   z-index:2147482500!important;pointer-events:auto!important;background:#000;overflow:hidden;touch-action:manipulation;
-}#comic-box.opening-comic-active .comic-layer{ pointer-events:none!important; }#comic-box.opening-comic-active .intro-comic-background,
-#comic-box.opening-comic-active .intro-comic-role{
+}
+#comic-box.opening-comic-active .comic-layer { pointer-events:none!important; }
+/* 11、12 的背景與角色共用完整視窗畫布，兩層同尺寸、同縮放、同座標。 */
+ #comic-box.opening-comic-active .intro-comic-background,
+ #comic-box.opening-comic-active .intro-comic-role{
   position:absolute!important;left:0!important;top:0!important;
   width:100vw!important;height:100dvh!important;
   max-width:none!important;max-height:none!important;
@@ -949,7 +1305,10 @@ body{
 @keyframes comicSlideUp {
   from { transform: translateY(100%); }
   to { transform: translateY(0); }
-}#comic-box .comic-layer{
+}
+
+/* 各圖層共用同一個置中畫布，切換分鏡時不關閉整個容器。 */
+#comic-box .comic-layer {
   position: absolute;
   top: 50%;
   left: 50%;
@@ -959,17 +1318,24 @@ body{
   max-width: 78%;
   max-height: 78%;
   object-fit: contain;
-}#comic-box .comic-role-clip{
+}
+
+/* 裁切視窗會與背景實際顯示的矩形完全重合。 */
+#comic-box .comic-role-clip {
   position: absolute;
   overflow: hidden;
   pointer-events: none;
-}#comic-box .comic-role-clip{
+}
+
+/* 角色圖以背景的矩形為固定視窗；角色圖片本身與動畫都限制在視窗內。 */
+#comic-box .comic-role-clip {
   box-sizing: border-box;
   overflow: hidden !important;
   clip-path: inset(0) !important;
   -webkit-clip-path: inset(0) !important;
   contain: paint;
-}#comic-box .comic-role-clip{
+}
+#comic-box .comic-role-clip {
   position: absolute !important;
   display: block !important;
   overflow: hidden !important;
@@ -978,7 +1344,8 @@ body{
   contain: strict !important;
   isolation: isolate;
   pointer-events: none;
-}#comic-box .comic-role-clip .comic-layer-mask-role{
+}
+#comic-box .comic-role-clip .comic-layer-mask-role {
   position: absolute !important;
   top: 60px !important;
   left: 0 !important;
@@ -1016,9 +1383,18 @@ body{
     opacity: 1;
     transform: translate(-50%, -50%);    /* 回到原位 */
   }
-}#comic-img.anim-fade-in-up{
+}
+
+/* 💡 給圖片套用淡入動畫 */
+#comic-img.anim-fade-in-up {
   animation: fadeInUp 0.6s ease-out forwards;
-}.comic-style-信 #comic-img{
+}
+
+/* --------------------------------------------------
+   3. 個別微調（只調 <img> 本身的大小與角度）
+-------------------------------------------------- */
+/* ✉️ 「信」的專屬樣式 */
+.comic-style-信 #comic-img {
   width: 290px;
   filter: drop-shadow(0 10px 10px rgba(0, 0, 0, 0.5));
   /* 💡 如果要微調上下位置，用 margin-top 即可，不會破壞居中 */
@@ -1034,51 +1410,105 @@ body{
     opacity: 1;
     transform: translate(-50%, -50%);    /* 回到各圖片原本設定的位置 */
   }
-}.anim-fade-in-up{
+}
+
+/* 💡 動畫通用的 Class (要淡入登場的加這條) */
+.anim-fade-in-up {
   animation: fadeInUp 0.6s ease-out forwards;
-}html,
-body{ min-width:0; min-height:100%; height:100%; width:100%; overflow:hidden; overscroll-behavior:none; }#game-container{ width:min(100vw,430px); height:100vh; height:100dvh; max-width:430px; max-height:932px; flex:0 0 auto; }
-@supports (padding: max(0px)) {.menu-container{ top:max(12px,env(safe-area-inset-top)) !important; left:max(12px,env(safe-area-inset-left)) !important; }
-}#對話框{ height:min(250px,35dvh); min-height:170px; }#對話框那條線{ top:auto; bottom:0; }.player-svg{ top:auto !important; bottom: calc(max(170px, min(250px, 35dvh)) - 75px); left:5%; width:500px; max-width:none; height:70px; aspect-ratio:auto; }#對話文本{ width:86%; height:62%; font-size:clamp(17px,5.2vw,24px); line-height:1.45; padding-bottom:env(safe-area-inset-bottom); }#選項框{ width:100%; padding:0 12px; gap:clamp(8px,1.8vh,15px); }.選項按鈕{ min-height:48px; height:auto; padding:10px 12px; font-size:clamp(11px,3.6vw,16px); }
-@media (min-width:500px) and (min-height:500px) {#game-container{ height:min(90vh,932px); height:min(90dvh,932px); }
-}img{ max-width:100%; }#星辰苦惱-選項用{
+}
+
+    
+/* 跨瀏覽器／手機版修正 */
+html, body { min-width:0; min-height:100%; height:100%; width:100%; overflow:hidden; overscroll-behavior:none; }
+#game-container { width:min(100vw,430px); height:100vh; height:100dvh; max-width:430px; max-height:932px; flex:0 0 auto; }
+@supports (padding: max(0px)) {
+ .menu-container { top:max(12px,env(safe-area-inset-top)) !important; left:max(12px,env(safe-area-inset-left)) !important; }
+}
+#對話框 { height:min(250px,35dvh); min-height:170px; }
+#對話框那條線 { top:auto; bottom:0; }
+.player-svg { top:auto !important; bottom: calc(max(170px, min(250px, 35dvh)) - 75px); left:5%; width:500px; max-width:none; height:70px; aspect-ratio:auto; }
+#對話文本 { width:86%; height:62%; font-size:clamp(17px,5.2vw,24px); line-height:1.45; padding-bottom:env(safe-area-inset-bottom); }
+#選項框 { width:100%; padding:0 12px; gap:clamp(8px,1.8vh,15px); }
+.選項按鈕 { min-height:48px; height:auto; padding:10px 12px; font-size:clamp(11px,3.6vw,16px); }
+@media (min-width:500px) and (min-height:500px) {
+ #game-container { height:min(90vh,932px); height:min(90dvh,932px); }
+}
+img { max-width:100%; }
+
+
+/* 星辰苦惱（一般對話與選項版）都要顯示在拼圖上方，避免平板畫面被拼圖蓋住 */
+#星辰苦惱-選項用 {
     z-index: 2005 !important;
-}#星辰苦惱-選項用{
+}
+
+#星辰苦惱-選項用 {
     width: 130% !important;
     right: -80px !important;
     bottom: -230px !important;
     z-index: 104 !important;
 
-}#星辰苦惱-選項用 img{
+}
+
+#星辰苦惱-選項用 img {
     width: 140% !important;
     height: auto !important;
-}#page1.question-choice-mode #星辰苦惱-選項用{
+}
+
+/* 只在看選項內容時把星辰苦惱往下移，其他畫面位置不變 */
+#page1.question-choice-mode #星辰苦惱-選項用 {
     bottom: -230px !important;
-}#藍色紙{
+}
+
+/* 藍紙：壓在星辰上面 */
+#藍色紙 {
     z-index: 105;
     bottom: 10px;
-}#格子條紋紙{
+}
+
+/* 格子條紋紙：最上層 */
+#格子條紋紙 {
     z-index: 100;
     bottom: 20px;
-}#page1 .ui{
+}
+#page1 .ui {
     display: none;
     position: absolute;
-}#page1 .ui img{
+}
+
+/* 讓素材圖片正常顯示，不改原本尺寸 */
+#page1 .ui img {
     display: block;
     width: 100%;
     height: auto;
-}#page1:not(.puzzle-confirm-mode) #綠色拼圖{ z-index: 2004 !important; }#page1:not(.puzzle-confirm-mode) #藍色拼圖{ z-index: 2003 !important; }#page1:not(.puzzle-confirm-mode) #紫色拼圖{ z-index: 2002 !important; }#page1:not(.puzzle-confirm-mode) #粉色拼圖{ z-index: 2001 !important; }#page1:not(.puzzle-confirm-mode) .ui.拼圖{
+}
+
+/* 拼圖圖層：粉色放在紫色下方，其餘拼圖維持原本位置與尺寸 */
+#page1:not(.puzzle-confirm-mode) #綠色拼圖 { z-index: 2004 !important; }
+#page1:not(.puzzle-confirm-mode) #藍色拼圖 { z-index: 2003 !important; }
+#page1:not(.puzzle-confirm-mode) #紫色拼圖 { z-index: 2002 !important; }
+#page1:not(.puzzle-confirm-mode) #粉色拼圖 { z-index: 2001 !important; }
+
+#page1:not(.puzzle-confirm-mode) .ui.拼圖 {
     cursor: default;
     pointer-events: auto !important;
-}#page1.question-choice-mode .dialog-wrapper,
+}
+
+#page1.question-choice-mode .dialog-wrapper,
 #page1.question-choice-mode #對話框,
 #page1.question-choice-mode #對話文本,
-#page1.question-choice-mode .player-svg{
+#page1.question-choice-mode .player-svg {
     pointer-events: none !important;
-}#page1:not(.puzzle-confirm-mode) .ui.拼圖 img{
+}
+
+#page1:not(.puzzle-confirm-mode) .ui.拼圖 img {
     pointer-events: auto !important;
     cursor: default;
-}#page1.puzzle-confirm-mode::after{
+}
+
+
+/* 確認畫面：原本黃色線在 #對話框 的 stacking context 裡，會被外面的「是的」按鈕蓋住。
+   改由 page1 的偽元素畫線，讓它能真正疊在確認按鈕圖片上方。 */
+#page1.puzzle-confirm-mode::after {
     content: "";
     position: absolute;
     left: 0;
@@ -1088,47 +1518,64 @@ body{ min-width:0; min-height:100%; height:100%; width:100%; overflow:hidden; ov
     background: #ffb30f;
     z-index: 10001;
     pointer-events: none;
-}#page1.puzzle-confirm-mode #對話框那條線{
+}
+
+/* 第二階段拼圖詳細內容：保留底部黃色線，不要隨對話框一起隱藏 */
+#page1.puzzle-confirm-mode #對話框那條線 {
     display: block !important;
-}#page1.puzzle-confirm-mode .ui{
+}
+
+#page1.puzzle-confirm-mode .ui {
     display: none;
-}#page1.puzzle-confirm-mode #藍色背景,
+}
+
+#page1.puzzle-confirm-mode #藍色背景,
 #page1.puzzle-confirm-mode #紫色背景,
 #page1.puzzle-confirm-mode #綠色背景,
-#page1.puzzle-confirm-mode #紅色背景{
+#page1.puzzle-confirm-mode #紅色背景 {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     z-index: 105;
-}#page1.puzzle-confirm-mode #藍色背景 img,
+}
+
+#page1.puzzle-confirm-mode #藍色背景 img,
 #page1.puzzle-confirm-mode #紫色背景 img,
 #page1.puzzle-confirm-mode #綠色背景 img,
-#page1.puzzle-confirm-mode #紅色背景 img{
+#page1.puzzle-confirm-mode #紅色背景 img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-}#page1.puzzle-confirm-mode #黑色紙{
+}
+
+#page1.puzzle-confirm-mode #黑色紙 {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     z-index: 106;
-}#page1.puzzle-confirm-mode #黑色紙 img{
+}
+
+#page1.puzzle-confirm-mode #黑色紙 img {
     width: 100%;
     height: 100%;
     object-fit: fill;
-}#page1.puzzle-confirm-mode #藍色選項,
+}
+
+#page1.puzzle-confirm-mode #藍色選項,
 #page1.puzzle-confirm-mode #紫色選項,
 #page1.puzzle-confirm-mode #綠色選項,
-#page1.puzzle-confirm-mode #粉色選項{
+#page1.puzzle-confirm-mode #粉色選項 {
     position: absolute;
     top: 8%;
     left: 8%;
     width: 84%;
     z-index: 107;
     cursor: default;
-}#page1.puzzle-confirm-mode .拼圖選項文字{
+}
+
+#page1.puzzle-confirm-mode .拼圖選項文字 {
 
     position: absolute;
     left: 13%;
@@ -1150,7 +1597,9 @@ body{ min-width:0; min-height:100%; height:100%; width:100%; overflow:hidden; ov
     font-weight: normal;
     pointer-events: none;
     overflow: visible;
-}#page1.puzzle-confirm-mode .拼圖選項文字 > span{
+}
+
+#page1.puzzle-confirm-mode .拼圖選項文字 > span {
     display: block;
     width: 100%;
     height: auto;
@@ -1161,18 +1610,25 @@ body{ min-width:0; min-height:100%; height:100%; width:100%; overflow:hidden; ov
     white-space: pre-line;
     overflow-wrap: anywhere;
     word-break: normal;
-}#page1.puzzle-confirm-mode #確認選項背景{
+}
+
+#page1.puzzle-confirm-mode #確認選項背景 {
     position: absolute;
     left: 0;
     bottom: 0;
     width: 100%;
     z-index: 108;
-}#page1.puzzle-confirm-mode #確認選項背景 img{
+}
+
+#page1.puzzle-confirm-mode #確認選項背景 img {
     display: block;
     width: 100%;
     height: auto;
-}#page1.puzzle-confirm-mode #我再想想,
-#page1.puzzle-confirm-mode #是的{
+}
+
+/* 確認畫面只有這兩個明確大小的按鈕可以接收點擊，避免圖片原始尺寸讓點擊區蓋滿畫面。 */
+#page1.puzzle-confirm-mode #我再想想,
+#page1.puzzle-confirm-mode #是的 {
     position: absolute;
     bottom: -4%;
     width: 100%;
@@ -1180,14 +1636,22 @@ body{ min-width:0; min-height:100%; height:100%; width:100%; overflow:hidden; ov
     z-index: 10000;
     cursor: pointer;
     pointer-events: auto;
-}#page1.puzzle-confirm-mode #我再想想{
+}
+
+#page1.puzzle-confirm-mode #我再想想 {
     left: -3%;
     width: 110%;
-}#page1.puzzle-confirm-mode #是的{
+}
+
+#page1.puzzle-confirm-mode #是的 {
     right: -1%;
     left: 2%;
-}#page1.puzzle-confirm-mode #我再想想 img,
-#page1.puzzle-confirm-mode #是的 img{
+}
+
+
+
+#page1.puzzle-confirm-mode #我再想想 img,
+#page1.puzzle-confirm-mode #是的 img {
     display: block;
     width: 100%;
     height: auto;
@@ -1196,64 +1660,92 @@ body{ min-width:0; min-height:100%; height:100%; width:100%; overflow:hidden; ov
 
 /* 短螢幕只調整拼圖選項；確認按鈕沿用上方共用尺寸與位置，
    避免重複 media query 覆寫手機／平板的按鈕大小。 */
-@media (max-height: 650px) {#page1.puzzle-confirm-mode #藍色選項,
-#page1.puzzle-confirm-mode #紫色選項,
-#page1.puzzle-confirm-mode #綠色選項,
-#page1.puzzle-confirm-mode #粉色選項{
+@media (max-height: 650px) {
+    #page1.puzzle-confirm-mode #藍色選項,
+    #page1.puzzle-confirm-mode #紫色選項,
+    #page1.puzzle-confirm-mode #綠色選項,
+    #page1.puzzle-confirm-mode #粉色選項 {
         top: 5%;
         width: 76%;
         left: 12%;
     }
-}#page1.question-choice-mode #對話框{
+}
+
+/* 計分問題：保留上一幕對話當背景，只讓問題介面素材由下往上滑入 */
+#page1.question-choice-mode #對話框 {
     background: linear-gradient(
         to bottom,
         rgba(0, 0, 0, 0.95) 0%,
         rgba(15, 15, 15, 0.85) 100%
     ) !important;
     clip-path: polygon(0% 0%, 100% 15%, 100% 100%, 0% 100%) !important;
-}#page1.question-choice-mode:not(.question-animation-played) #背景選擇,
+}
+
+/* 問題介面本身滑上來，不移動整個 page1，避免先露出新背景 */
+#page1.question-choice-mode:not(.question-animation-played) #背景選擇,
 #page1.question-choice-mode:not(.question-animation-played) #格子條紋紙,
 #page1.question-choice-mode:not(.question-animation-played) #藍色紙,
 #page1.question-choice-mode:not(.question-animation-played) #你會選擇？,
-#page1.question-choice-mode:not(.question-animation-played) #question-title,
+            #page1.question-choice-mode:not(.question-animation-played) #question-title,
 #page1.question-choice-mode:not(.question-animation-played) #藍色拼圖,
 #page1.question-choice-mode:not(.question-animation-played) #紫色拼圖,
 #page1.question-choice-mode:not(.question-animation-played) #綠色拼圖,
 #page1.question-choice-mode:not(.question-animation-played) #粉色拼圖,
-#page1.question-choice-mode:not(.question-animation-played) #星辰苦惱-選項用{
+#page1.question-choice-mode:not(.question-animation-played) #星辰苦惱-選項用 {
     animation: question-ui-slide-up 0.65s cubic-bezier(0.2, 0.75, 0.25, 1) both;
-}#page1.question-choice-mode #對話框,
+}
+
+/* 問題畫面：直接降低實際存在的對話框、名字與角色圖層。
+   HTML 裡沒有 .dialog-wrapper 元素，因此不能只靠它控制層級。 */
+#page1.question-choice-mode #對話框,
 #page1.question-choice-mode #對話框那條線,
 #page1.question-choice-mode #對話文本,
 #page1.question-choice-mode .player-svg,
 #page1.question-choice-mode .角色圖,
-#page1.question-choice-mode .全星辰{
+#page1.question-choice-mode .全星辰 {
     z-index: 0 !important;
     pointer-events: none !important;
-}#page1.question-choice-mode #背景選擇{
+}
+
+/* 問題素材在對話與角色上方；保留拼圖彼此原有的層級設定 */
+#page1.question-choice-mode #背景選擇 {
     z-index: 99 !important;
-}#page1.question-choice-mode #格子條紋紙{
+}
+#page1.question-choice-mode #格子條紋紙 {
     z-index: 100 !important;
-}#page1.question-choice-mode #藍色紙,
-#page1.question-choice-mode #你會選擇？{
+}
+#page1.question-choice-mode #藍色紙,
+#page1.question-choice-mode #你會選擇？ {
     z-index: 100 !important;
-}#page1.question-choice-mode #星辰苦惱-選項用{
+}
+#page1.question-choice-mode #星辰苦惱-選項用 {
     z-index: 2005 !important;
-}#page1.question-choice-mode .player-svg{
+}
+
+/* 計分問題進場時不顯示上一幕的說話人姓名，避免名字穿到對話框後面。
+   對話框與原場景仍保留，題目介面直接從下往上疊上來。 */
+#page1.question-choice-mode .player-svg {
     display: none !important;
-}#page1.question-choice-mode:not(.question-animation-played) #格子條紋紙{
+}
+
+/* 問題畫面分層進場：格紋紙先出現，背景接著進場，星辰／題目標題／藍色紙最後同步出現 */
+#page1.question-choice-mode:not(.question-animation-played) #格子條紋紙 {
     animation-delay: 0s !important;
-}#page1.question-choice-mode:not(.question-animation-played) #背景選擇{
+}
+#page1.question-choice-mode:not(.question-animation-played) #背景選擇 {
     animation-delay: 0.12s !important;
-}#page1.question-choice-mode:not(.question-animation-played) #星辰苦惱-選項用,
+}
+#page1.question-choice-mode:not(.question-animation-played) #星辰苦惱-選項用,
 #page1.question-choice-mode:not(.question-animation-played) #question-title,
-#page1.question-choice-mode:not(.question-animation-played) #藍色紙{
+#page1.question-choice-mode:not(.question-animation-played) #藍色紙 {
     animation-delay: 0.26s !important;
-}#page1.question-choice-mode:not(.question-animation-played) #你會選擇？,
+}
+/* 其餘問題介面元素接在背景後，避免整幕同時滑入 */
+#page1.question-choice-mode:not(.question-animation-played) #你會選擇？,
 #page1.question-choice-mode:not(.question-animation-played) #藍色拼圖,
 #page1.question-choice-mode:not(.question-animation-played) #紫色拼圖,
 #page1.question-choice-mode:not(.question-animation-played) #綠色拼圖,
-#page1.question-choice-mode:not(.question-animation-played) #粉色拼圖{
+#page1.question-choice-mode:not(.question-animation-played) #粉色拼圖 {
     animation-delay: 0.18s !important;
 }
 
@@ -1271,68 +1763,88 @@ body{ min-width:0; min-height:100%; height:100%; width:100%; overflow:hidden; ov
         /* 問題畫面依螢幕比例微調上下分組：
            比例越窄，背景與拼圖越往上；星辰與兩張紙越往下。
            使用 margin-top，避免干擾第一次進場的 slide-up 動畫。 */
-        @media (max-aspect-ratio: 9/17) {#page1.question-choice-mode #背景選擇,
-#page1.question-choice-mode #你會選擇？,
-#page1.question-choice-mode #藍色拼圖,
-#page1.question-choice-mode #紫色拼圖,
-#page1.question-choice-mode #綠色拼圖,
-#page1.question-choice-mode #粉色拼圖{
+        @media (max-aspect-ratio: 9/17) {
+            #page1.question-choice-mode #背景選擇,
+            #page1.question-choice-mode #你會選擇？,
+            #page1.question-choice-mode #藍色拼圖,
+            #page1.question-choice-mode #紫色拼圖,
+            #page1.question-choice-mode #綠色拼圖,
+            #page1.question-choice-mode #粉色拼圖 {
                 margin-top: -16px !important;
-            }#page1.question-choice-mode #星辰苦惱-選項用,
-#page1.question-choice-mode #藍色紙,
-#page1.question-choice-mode #格子條紋紙{
+            }
+
+            #page1.question-choice-mode #星辰苦惱-選項用,
+            #page1.question-choice-mode #藍色紙,
+            #page1.question-choice-mode #格子條紋紙 {
                 margin-top: 16px !important;
             }
         }
 
-        @media (max-aspect-ratio: 9/18) {#page1.question-choice-mode #背景選擇,
-#page1.question-choice-mode #你會選擇？,
-#page1.question-choice-mode #藍色拼圖,
-#page1.question-choice-mode #紫色拼圖,
-#page1.question-choice-mode #綠色拼圖,
-#page1.question-choice-mode #粉色拼圖{
+        @media (max-aspect-ratio: 9/18) {
+            #page1.question-choice-mode #背景選擇,
+            #page1.question-choice-mode #你會選擇？,
+            #page1.question-choice-mode #藍色拼圖,
+            #page1.question-choice-mode #紫色拼圖,
+            #page1.question-choice-mode #綠色拼圖,
+            #page1.question-choice-mode #粉色拼圖 {
                 margin-top: -32px !important;
-            }#page1.question-choice-mode #星辰苦惱-選項用,
-#page1.question-choice-mode #藍色紙,
-#page1.question-choice-mode #格子條紋紙{
+            }
+
+            #page1.question-choice-mode #星辰苦惱-選項用,
+            #page1.question-choice-mode #藍色紙,
+            #page1.question-choice-mode #格子條紋紙 {
                 margin-top: 32px !important;
             }
         }
 
         /* 小比例螢幕：只把問問題時的背景再往上移，其他題目素材位置不變。 */
-        @media (max-aspect-ratio: 9/17) {#page1.question-choice-mode #背景選擇{
+        @media (max-aspect-ratio: 9/17) {
+            #page1.question-choice-mode #背景選擇 {
                 margin-top: -28px !important;
             }
         }
-        @media (max-aspect-ratio: 9/18) {#page1.question-choice-mode #背景選擇{
+        @media (max-aspect-ratio: 9/18) {
+            #page1.question-choice-mode #背景選擇 {
                 margin-top: -44px !important;
             }
         }
-        @media (max-aspect-ratio: 9/19) {#page1.question-choice-mode #背景選擇{
+        @media (max-aspect-ratio: 9/19) {
+            #page1.question-choice-mode #背景選擇 {
                 margin-top: -60px !important;
             }
         }
 
-        @media (max-aspect-ratio: 9/19) {#page1.question-choice-mode #背景選擇,
-#page1.question-choice-mode #你會選擇？,
-#page1.question-choice-mode #藍色拼圖,
-#page1.question-choice-mode #紫色拼圖,
-#page1.question-choice-mode #綠色拼圖,
-#page1.question-choice-mode #粉色拼圖{
+        @media (max-aspect-ratio: 9/19) {
+            #page1.question-choice-mode #背景選擇,
+            #page1.question-choice-mode #你會選擇？,
+            #page1.question-choice-mode #藍色拼圖,
+            #page1.question-choice-mode #紫色拼圖,
+            #page1.question-choice-mode #綠色拼圖,
+            #page1.question-choice-mode #粉色拼圖 {
                 margin-top: -48px !important;
-            }#page1.question-choice-mode #星辰苦惱-選項用,
-#page1.question-choice-mode #藍色紙,
-#page1.question-choice-mode #格子條紋紙{
+            }
+
+            #page1.question-choice-mode #星辰苦惱-選項用,
+            #page1.question-choice-mode #藍色紙,
+            #page1.question-choice-mode #格子條紋紙 {
                 margin-top: 48px !important;
             }
-        }#page1:not(.puzzle-confirm-mode) #星辰苦惱-選項用{
+        }
+
+        /* 問題選項畫面：星辰苦惱在拼圖上方，但仍被藍色紙覆蓋 */
+        #page1:not(.puzzle-confirm-mode) #星辰苦惱-選項用 {
             z-index: 2005 !important;
-        }#page1:not(.puzzle-confirm-mode) #藍色紙{
+        }
+        #page1:not(.puzzle-confirm-mode) #藍色紙 {
             z-index: 2006 !important;
-        }#page1.question-choice-mode #對話框那條線{
+        }
+
+        /* 問題選項畫面：用主舞台偽元素重畫黃線，避免被角色的堆疊環境壓住 */
+        #page1.question-choice-mode #對話框那條線 {
             display: none !important;
             pointer-events: none !important;
-        }#page1.question-choice-mode::after{
+        }
+        #page1.question-choice-mode::after {
             content: "";
             position: absolute;
             left: 0;
@@ -1342,14 +1854,26 @@ body{ min-width:0; min-height:100%; height:100%; width:100%; overflow:hidden; ov
             background: #ffb30f;
             z-index: 99999 !important;
             pointer-events: none !important;
-        }#page1.question-choice-mode #藍色紙,
-#page1.question-choice-mode #格子條紋紙,
-#page1.question-choice-mode #question-title{ z-index: 90000 !important; }#page1.question-choice-mode #星辰苦惱-選項用{
+        }
+
+        /* 裝飾紙與角色只負責顯示，不能蓋住四塊拼圖的點擊區 */
+        #page1.question-choice-mode #藍色紙,
+        #page1.question-choice-mode #格子條紋紙,
+        #page1.question-choice-mode #question-title { z-index: 90000 !important; }
+        #page1.question-choice-mode #星辰苦惱-選項用 {
             pointer-events: none !important;
-        }#page1.question-choice-mode .ui.拼圖,
-#page1.question-choice-mode .ui.拼圖 img{
+        }
+
+        /* 四塊拼圖保持在可點擊層 */
+        #page1.question-choice-mode .ui.拼圖,
+        #page1.question-choice-mode .ui.拼圖 img {
             pointer-events: auto !important;
-        }#question-title{
+        }
+
+
+
+        /* 計分問題標題：位於角色立繪下方、黃色底線上方，並隨螢幕尺寸縮放 */
+        #question-title {
             display: none;
             position: absolute;
             left: 3%;
@@ -1371,11 +1895,18 @@ body{ min-width:0; min-height:100%; height:100%; width:100%; overflow:hidden; ov
             overflow-wrap: anywhere;
             text-shadow: -2px -2px 0 #171313, 2px -2px 0 #171313, -2px 2px 0 #171313, 2px 2px 0 #171313, 0 4px 0 #171313, 0 5px 8px rgba(0,0,0,.75);
             pointer-events: none;
-        }#page1.question-choice-mode #question-title{ display: block; }#question-title .question-title-highlight{ color: #ff9b35; }
-        @media (max-height: 680px) {#question-title{ bottom: 20px; max-height: 24%; font-size: clamp(20px, 5.2vw, 30px); line-height: 1.15; }
         }
-        @media (min-width: 500px) and (min-height: 700px) {#question-title{ font-size: clamp(28px, 4.2vw, 40px); bottom: clamp(28px, 5dvh, 56px); }
-        }#developer-tools{
+        #page1.question-choice-mode #question-title { display: block; }
+        #question-title .question-title-highlight { color: #ff9b35; }
+        @media (max-height: 680px) {
+            #question-title { bottom: 20px; max-height: 24%; font-size: clamp(20px, 5.2vw, 30px); line-height: 1.15; }
+        }
+        @media (min-width: 500px) and (min-height: 700px) {
+            #question-title { font-size: clamp(28px, 4.2vw, 40px); bottom: clamp(28px, 5dvh, 56px); }
+        }
+
+        /* 開發者劇情快速跳轉 */
+        #developer-tools {
             display: block !important;
             position: absolute !important;
             top: 14px !important;
@@ -1385,7 +1916,8 @@ body{ min-width:0; min-height:100%; height:100%; width:100%; overflow:hidden; ov
             opacity: 1 !important;
             pointer-events: auto !important;
             font-family: 'CPTrans', sans-serif;
-        }#developer-tools-toggle{
+        }
+        #developer-tools-toggle {
             display: block !important;
             visibility: visible !important;
             opacity: 1 !important;
@@ -1398,7 +1930,8 @@ body{ min-width:0; min-height:100%; height:100%; width:100%; overflow:hidden; ov
             font-size: 14px;
             cursor: pointer;
             box-shadow: 0 2px 8px rgba(0,0,0,.25);
-        }#developer-tools-panel{
+        }
+        #developer-tools-panel {
             display: none;
             position: absolute;
             top: 48px;
@@ -1409,11 +1942,14 @@ body{ min-width:0; min-height:100%; height:100%; width:100%; overflow:hidden; ov
             border-radius: 12px;
             background: rgba(15,15,15,.96);
             box-shadow: 0 5px 20px rgba(0,0,0,.45);
-        }#developer-tools-panel.open{ display: block; }#developer-tools-panel .developer-tools-title{
+        }
+        #developer-tools-panel.open { display: block; }
+        #developer-tools-panel .developer-tools-title {
             margin: 0 0 9px;
             color: #ffb30f;
             font-size: 14px;
-        }#developer-score-display{
+        }
+        #developer-score-display {
             margin-top: 12px;
             padding: 9px 10px;
             border-top: 1px solid rgba(255,255,255,.28);
@@ -1421,11 +1957,14 @@ body{ min-width:0; min-height:100%; height:100%; width:100%; overflow:hidden; ov
             font-size: 13px;
             line-height: 1.65;
             font-variant-numeric: tabular-nums;
-        }#developer-score-display .developer-score-row{
+        }
+        #developer-score-display .developer-score-row {
             display: flex;
             justify-content: space-between;
             gap: 12px;
-        }#developer-score-display strong{ color: #ffcf70; font-weight: 800; }#developer-tools-panel button{
+        }
+        #developer-score-display strong { color: #ffcf70; font-weight: 800; }
+        #developer-tools-panel button {
             display: block;
             width: 100%;
             margin-top: 7px;
@@ -1438,7 +1977,12 @@ body{ min-width:0; min-height:100%; height:100%; width:100%; overflow:hidden; ov
             font-size: 14px;
             text-align: left;
             cursor: pointer;
-        }#developer-tools-panel button:active{ background: #51401d; }#page1.question-choice-mode #question-title{
+        }
+        #developer-tools-panel button:active { background: #51401d; }
+    
+        /* HOTFIX：題目標題只在拼圖選擇首頁顯示；確認選項頁完全隱藏。
+           加寬標題可用範圍，減少不必要的自動換行。 */
+        #page1.question-choice-mode #question-title {
             display: block !important;
             z-index: 3000 !important;
             left: 1% !important;
@@ -1483,7 +2027,9 @@ body{ min-width:0; min-height:100%; height:100%; width:100%; overflow:hidden; ov
             text-wrap: initial !important;
             pointer-events: none !important;
             -webkit-font-smoothing: antialiased;
-        }#page1.question-choice-mode #question-title .question-title-highlight{
+        }
+        /* 只有 highlightTerms 命中的關鍵詞放大；其他標題文字維持原本大小。 */
+        #page1.question-choice-mode #question-title .question-title-highlight {
             font-family: 'Dela Gothic One', sans-serif !important;
             /* 保持橘色關鍵字原本的視覺大小，僅放大白色一般文字。 */
             font-size: calc(1.35em - 7px) !important;
@@ -1513,42 +2059,64 @@ body{ min-width:0; min-height:100%; height:100%; width:100%; overflow:hidden; ov
         }
 
         /* 手機／窄螢幕：提高題目標題的最小字級，避免小比例裝置上看起來太小。 */
-        @media (max-width: 500px), (max-aspect-ratio: 9/17) {#page1.question-choice-mode #question-title{
+        @media (max-width: 500px), (max-aspect-ratio: 9/17) {
+            #page1.question-choice-mode #question-title {
                 font-size: clamp(38px, calc(7.5vw + 7px), 49px) !important;
-            }#page1.question-choice-mode #question-title .question-title-highlight{
+            }
+            #page1.question-choice-mode #question-title .question-title-highlight {
                 font-size: calc(1.25em - 7px) !important;
             }
-        }#page1.puzzle-confirm-mode #question-title{
+        }
+
+        #page1.puzzle-confirm-mode #question-title {
             display: none !important;
             visibility: hidden !important;
-        }#question-title br{
+        }
+        #question-title br {
             display: block;
             content: "";
-        }#page1.question-choice-mode #背景選擇{
+        }
+
+        /* 問題畫面的紙張只作裝飾，不得攔截拼圖點擊。
+           格紋紙在底層，星辰壓在格紋紙前方，藍紙仍可壓住星辰。 */
+        #page1.question-choice-mode #背景選擇 {
             z-index: 99 !important;
             pointer-events: none !important;
-        }#page1.question-choice-mode #格子條紋紙{
+        }
+        #page1.question-choice-mode #格子條紋紙 {
             z-index: 100 !important;
             pointer-events: none !important;
-        }#page1.question-choice-mode .全星辰,
-#page1.question-choice-mode #星辰苦惱-選項用{
+        }
+        /* 拼圖在星辰後方；藍色紙仍可壓在星辰前面。 */
+        #page1.question-choice-mode .全星辰,
+        #page1.question-choice-mode #星辰苦惱-選項用 {
             z-index: 2005 !important;
             pointer-events: none !important;
-        }#page1.question-choice-mode #藍色紙{
+        }
+        #page1.question-choice-mode #藍色紙 {
             z-index: 2006 !important;
             pointer-events: none !important;
-        }#page1.question-choice-mode #你會選擇？{
+        }
+        #page1.question-choice-mode #你會選擇？ {
             z-index: 104 !important;
             pointer-events: none !important;
-        }#page1.question-choice-mode #粉色拼圖{ z-index: 2001 !important; pointer-events: auto !important; }#page1.question-choice-mode #紫色拼圖{ z-index: 2002 !important; pointer-events: auto !important; }#page1.question-choice-mode #藍色拼圖{ z-index: 2003 !important; pointer-events: auto !important; }#page1.question-choice-mode #綠色拼圖{ z-index: 2004 !important; pointer-events: auto !important; }#page1.question-choice-mode .ui.拼圖,
-#page1.question-choice-mode .ui.拼圖 img{
+        }
+
+        /* 拼圖維持原本由下至上的粉、紫、藍、綠順序，且永遠可點。 */
+        #page1.question-choice-mode #粉色拼圖 { z-index: 2001 !important; pointer-events: auto !important; }
+        #page1.question-choice-mode #紫色拼圖 { z-index: 2002 !important; pointer-events: auto !important; }
+        #page1.question-choice-mode #藍色拼圖 { z-index: 2003 !important; pointer-events: auto !important; }
+        #page1.question-choice-mode #綠色拼圖 { z-index: 2004 !important; pointer-events: auto !important; }
+        #page1.question-choice-mode .ui.拼圖,
+        #page1.question-choice-mode .ui.拼圖 img {
             pointer-events: auto !important;
             cursor: pointer;
         }
 
     
         /* 電腦版：強制移除遊戲外框圓角與裁切圓角，避免被其他 CSS 覆蓋 */
-        @media (min-width: 500px) and (min-height: 500px) {html body #game-container{
+        @media (min-width: 500px) and (min-height: 500px) {
+            html body #game-container {
                 border-radius: 0 !important;
                 border: none !important;
                 clip-path: none !important;
@@ -1556,7 +2124,12 @@ body{ min-width:0; min-height:100%; height:100%; width:100%; overflow:hidden; ov
                 mask: none !important;
                 -webkit-mask: none !important;
             }
-        }#mail-game-overlay{display:none;position:absolute;inset:0;z-index:5300;overflow:hidden;}#page1.mail-tutorial-mode .player-svg{display:none!important;}#page1.mail-tutorial-mode #對話框{
+        }
+    /* 爽快星送信分類：教學沿用原劇情對話框；遊戲採第一人稱單封輪替 */
+    #mail-game-overlay{display:none;position:absolute;inset:0;z-index:5300;overflow:hidden;}
+    #page1.mail-tutorial-mode .player-svg{display:none!important;}
+    /* 教學對話改成式對話泡泡：上方是框，下方是爽快星 */
+    #page1.mail-tutorial-mode #對話框{
         display:block!important;
         position:absolute!important;
         top:7%!important;bottom:auto!important;
@@ -1571,14 +2144,18 @@ body{ min-width:0; min-height:100%; height:100%; width:100%; overflow:hidden; ov
         background:#000!important;
         color:#fff!important;
         z-index:1000!important;
-    }#page1.mail-tutorial-mode #對話框那條線{display:none!important;}#page1.mail-tutorial-mode #對話文本{
+    }
+    #page1.mail-tutorial-mode #對話框那條線{display:none!important;}
+    #page1.mail-tutorial-mode #對話文本{
         top:12%!important;left:7%!important;
         width:86%!important;height:76%!important;
         color:#fff!important;
         display:flex!important;align-items:center!important;
         box-sizing:border-box!important;
         padding:0 2%!important;
-    }#page1.mail-tutorial-mode #對話框::after{
+    }
+    /* 對話泡泡的尾巴朝下，指向下方的爽快星 */
+    #page1.mail-tutorial-mode #對話框::after{
         content:"";position:absolute;
         left:27%;bottom:-34px;
         width:0;height:0;
@@ -1588,68 +2165,84 @@ body{ min-width:0; min-height:100%; height:100%; width:100%; overflow:hidden; ov
         filter:none;
         transform:skewX(-12deg);
         pointer-events:none;
-    }#page1.mail-tutorial-mode #爽快星開心{
+    }
+    #page1.mail-tutorial-mode #爽快星開心{
         display:block!important;
         position:absolute!important;
         left:-12%!important;
         bottom:0!important;
         width:90%!important;
         z-index:20!important;
-    }#page1.mail-tutorial-mode #爽快星開心 img{
+    }
+    #page1.mail-tutorial-mode #爽快星開心 img{
         width:145%!important;height:auto!important;
-    }#page1.mail-tutorial-mode #dialogue-next-arrow{
+    }
+    #page1.mail-tutorial-mode #dialogue-next-arrow{
         display:block!important;
         background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 16'%3E%3Cpath d='M3 3 Q2 3 3 5 L9 14 Q10 16 11 14 L17 5 Q18 3 16 3 Z' fill='%23000'/%3E%3C/svg%3E")!important;
         filter:none!important;
         right:18px!important;bottom:14px!important;
         z-index:1002!important;
     }
-    @media(max-width:600px){#page1.mail-tutorial-mode #對話框{
+    @media(max-width:600px){
+        #page1.mail-tutorial-mode #對話框{
             top:5%!important;left:6%!important;width:88%!important;
             height:clamp(112px,20%,155px)!important;
             border-radius:24px!important;
-        }#page1.mail-tutorial-mode #對話框::after{
+        }
+        #page1.mail-tutorial-mode #對話框::after{
             left:29%;bottom:-28px;
             border-top-width:30px;border-right-width:27px;
-        }#page1.mail-tutorial-mode #爽快星開心{
+        }
+        #page1.mail-tutorial-mode #爽快星開心{
             left:-16%!important;bottom:0!important;width:100%!important;
-        }#page1.mail-tutorial-mode #爽快星開心 img{width:145%!important;}#page1.mail-tutorial-mode #dialogue-next-arrow{
+        }
+        #page1.mail-tutorial-mode #爽快星開心 img{width:145%!important;}
+        #page1.mail-tutorial-mode #dialogue-next-arrow{
             right:12px!important;bottom:10px!important;
         }
-    }#page1.mail-failure-mode::after{
+    }
+    #page1.mail-failure-mode::after{
         content:"";position:absolute;inset:0;
         background:rgba(0,0,0,.78);z-index:8;pointer-events:none;
-    }#page1.mail-failure-mode .角色圖{z-index:20!important;}#page1.mail-failure-mode #對話框{z-index:30!important;}#page1.mail-game-mode #mail-game-overlay{
+    }
+    #page1.mail-failure-mode .角色圖{z-index:20!important;}
+    #page1.mail-failure-mode #對話框{z-index:30!important;}
+    #page1.mail-game-mode #mail-game-overlay{
         display:flex;position:absolute;inset:0;flex-direction:column;
         align-items:center;justify-content:flex-start;
         box-sizing:border-box;padding:3.5% 3% 4%;
         z-index:5300;touch-action:none;
         background:transparent;gap:0;
-    }#page1.mail-game-mode #對話框,
-#page1.mail-game-mode .player-svg,
-#page1.mail-game-mode .角色圖,
-#page1.mail-game-mode #comic-box,
-#page1.mail-game-mode #empty-scene-next-hint{display:none!important;}#page1.mail-game-mode #爽快星開心{
+    }
+    #page1.mail-game-mode #對話框,#page1.mail-game-mode .player-svg,
+    #page1.mail-game-mode .角色圖,#page1.mail-game-mode #comic-box,
+    #page1.mail-game-mode #empty-scene-next-hint{display:none!important;}
+    /* 小遊戲角色固定在左上，避免沿用一般立繪定位而飄移 */
+    #page1.mail-game-mode #爽快星開心{
         display:block!important;visibility:visible!important;
         position:absolute!important;left:-4%!important;right:auto!important;
         top:3%!important;bottom:auto!important;
         width:34%!important;height:40%!important;
         margin:0!important;transform:none!important;
         z-index:5401!important;pointer-events:none!important;
-    }#page1.mail-game-mode #爽快星開心 img{
+    }
+    #page1.mail-game-mode #爽快星開心 img{
         display:block!important;width:125%!important;height:100%!important;
         object-fit:contain!important;object-position:left top!important;
         transform:none!important;
-    }#mail-game-top,
-#mail-game-round,
-#mail-game-lives{display:none!important;}#mail-game-rule{
+    }
+    /* 遊戲不顯示輪次與錯誤次數，只保留當前分類要求 */
+    #mail-game-top,#mail-game-round,#mail-game-lives{display:none!important;}
+    #mail-game-rule{
         position:absolute;top:11%;left:50%;transform:translateX(-50%);
         width:max-content;max-width:92%;box-sizing:border-box;
         padding:10px 26px;text-align:center;
         color:#ff9b55;background:#000;border:3px solid #000;border-radius:22px;
         font-size:clamp(28px,5.8vw,42px);font-weight:900;line-height:1.2;
         text-shadow:none;pointer-events:none;z-index:4;
-    }#mail-game-feedback{
+    }
+    #mail-game-feedback{
         position:absolute;top:20%;bottom:auto;left:50%;transform:translateX(-50%);
         width:max-content;max-width:88%;min-height:0;
         box-sizing:border-box;padding:8px 20px 8px 25px;
@@ -1657,65 +2250,106 @@ body{ min-width:0; min-height:100%; height:100%; width:100%; overflow:hidden; ov
         border:3px solid #000;border-radius:24px;
         font-size:clamp(15px,2.8vw,20px);font-weight:800;
         text-shadow:none;pointer-events:none;z-index:4;
-    }#mail-game-feedback::before{
+    }
+    /* 黑色外框＋白色內層的對話尾巴 */
+    #mail-game-feedback::before{
         content:"";position:absolute;left:-26px;top:50%;transform:translateY(-50%);
         width:0;height:0;border-top:15px solid transparent;
         border-bottom:15px solid transparent;border-right:27px solid #000;
-    }#mail-game-feedback::after{
+    }
+    #mail-game-feedback::after{
         content:"";display:block;position:absolute;left:-19px;top:50%;
         transform:translateY(-50%);width:0;height:0;
         border-top:11px solid transparent;border-bottom:11px solid transparent;
         border-right:21px solid #fff;
-    }#mail-game-mailboxes{
+    }
+    #mail-game-mailboxes{
         position:absolute;top:25%;left:0;width:100%;height:56%;
         display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
         align-items:center;justify-items:center;gap:0;
-    }.mail-game-mailbox{
+    }
+    .mail-game-mailbox{
         display:block;width:100%;height:100%;max-width:none;max-height:none;
         object-fit:contain;pointer-events:auto;touch-action:none;
         transform:scale(1.78);
         filter:none;
         transition:transform .18s ease,filter .18s ease;
-    }.mail-game-mailbox.mailbox-target{
+    }
+    .mail-game-mailbox.mailbox-target{
         transform:translateY(-7px) scale(1.9);
         filter:none;
-    }#mail-game-envelope-row{
+    }
+    #mail-game-envelope-row{
         position:absolute;left:0;bottom:1%;width:100%;height:40%;
         pointer-events:none;
-    }.mail-game-envelope-slot{
+    }
+    .mail-game-envelope-slot{
         position:absolute;top:12%;width:34%;height:64%;
         display:flex;align-items:center;justify-content:center;
         opacity:.94;transform:none;transition:none;
-    }.mail-game-envelope-slot.active{
+    }
+    .mail-game-envelope-slot.active{
         left:16%!important;top:0;width:68%;height:100%;
         opacity:1;transform:none;z-index:2;pointer-events:auto;
-    }.mail-game-envelope{
+    }
+    .mail-game-envelope{
         display:block;width:100%;height:100%;object-fit:contain;
         touch-action:none;cursor:grab;user-select:none;-webkit-user-drag:none;
         filter:drop-shadow(0 7px 5px rgba(0,0,0,.28));
-    }.mail-game-envelope-slot:not(.active) .mail-game-envelope{pointer-events:none;}.mail-game-envelope.dragging{
+    }
+    .mail-game-envelope-slot:not(.active) .mail-game-envelope{pointer-events:none;}
+    .mail-game-envelope.dragging{
         position:fixed!important;z-index:99999!important;
         width:min(72vw,520px)!important;height:58vh!important;
         pointer-events:none!important;transform:scale(1.04);
     }
-    @media(max-width:600px){#page1.mail-tutorial-mode #對話框{border-radius:26px!important;}#page1.mail-game-mode #爽快星開心{
+    @media(max-width:600px){
+        #page1.mail-tutorial-mode #對話框{border-radius:26px!important;}
+        #page1.mail-game-mode #爽快星開心{
             left:-6%!important;top:2%!important;width:38%!important;height:34%!important;
-        }#page1.mail-game-mode #爽快星開心 img{width:125%!important;}#mail-game-rule{
+        }
+        #page1.mail-game-mode #爽快星開心 img{width:125%!important;}
+        #mail-game-rule{
             top:10%;left:50%;max-width:94%;padding:9px 18px;
             font-size:clamp(27px,7.2vw,36px);border-radius:20px;border-width:3px;
-        }#mail-game-feedback{
+        }
+        #mail-game-feedback{
             top:19%;left:50%;max-width:90%;
             padding:7px 14px 7px 19px;font-size:clamp(16px,4.4vw,20px);
             border-radius:20px;border-width:3px;
-        }#mail-game-feedback::before{left:-22px;border-top-width:13px;border-bottom-width:13px;border-right-width:24px;}#mail-game-feedback::after{left:-17px;border-top-width:10px;border-bottom-width:10px;border-right-width:19px;}#mail-game-mailboxes{top:25%;height:54%;left:0;width:100%;gap:0;}.mail-game-mailbox{transform:scale(1.62);}.mail-game-mailbox.mailbox-target{transform:translateY(-5px) scale(1.72);}#mail-game-envelope-row{bottom:1%;height:39%;left:0;width:100%;gap:0;}.mail-game-envelope-slot{width:34%;height:58%;top:20%;transition:none;}.mail-game-envelope-slot.active{left:16%!important;width:68%;height:100%;top:0;}.mail-game-envelope.dragging{width:78vw!important;height:52vh!important;}#mail-game-feedback{bottom:auto;}
-    }#page1 .wire-game-background{ z-index: 0 !important; }#page1 .wire-game-background img{ width:100%; height:100%; object-fit:cover; }#wire-game-overlay{ display:none; position:absolute; inset:0; z-index:5000; overflow:hidden; touch-action:none; pointer-events:none; }#page1.wire-game-mode #wire-game-overlay{ display:block; pointer-events:auto; }#page1.wire-game-mode #對話框,
-#page1.wire-game-mode #對話框那條線,
-#page1.wire-game-mode .player-svg,
-#page1.wire-game-mode #選項框,
-#page1.wire-game-mode #comic-box,
-#page1.wire-game-mode #empty-scene-next-hint,
-#page1.wire-game-mode .角色圖,
-#page1.wire-game-mode #question-title{ display:none !important; visibility:hidden !important; }#wire-game-svg{ position:absolute; inset:0; width:100%; height:100%; overflow:visible; touch-action:none; }.wire-hit-point{ fill:transparent; stroke:transparent; stroke-width:0; pointer-events:all; cursor:grab; filter:none; }.wire-line{ fill:none; stroke-width:3.6; stroke-linecap:round; stroke-linejoin:round; pointer-events:none; }.wire-line-yellow{ stroke:#FBE783; }.wire-line-red{ stroke:#EC6131; }.wire-line-blue{ stroke:#88DCFB; }#wire-game-dialogue{
+        }
+        #mail-game-feedback::before{left:-22px;border-top-width:13px;border-bottom-width:13px;border-right-width:24px;}
+        #mail-game-feedback::after{left:-17px;border-top-width:10px;border-bottom-width:10px;border-right-width:19px;}
+        #mail-game-mailboxes{top:25%;height:54%;left:0;width:100%;gap:0;}
+        .mail-game-mailbox{transform:scale(1.62);}
+        .mail-game-mailbox.mailbox-target{transform:translateY(-5px) scale(1.72);}
+        #mail-game-envelope-row{bottom:1%;height:39%;left:0;width:100%;gap:0;}
+        .mail-game-envelope-slot{width:34%;height:58%;top:20%;transition:none;}
+        .mail-game-envelope-slot.active{left:16%!important;width:68%;height:100%;top:0;}
+        .mail-game-envelope.dragging{width:78vw!important;height:52vh!important;}
+        #mail-game-feedback{bottom:auto;}
+    }
+    /* ID 36 拉電線小遊戲：接點座標暫放，之後可依電閘圖微調 */
+    #page1 .wire-game-background { z-index: 0 !important; }
+    #page1 .wire-game-background img { width:100%; height:100%; object-fit:cover; }
+    #wire-game-overlay { display:none; position:absolute; inset:0; z-index:5000; overflow:hidden; touch-action:none; pointer-events:none; }
+    #page1.wire-game-mode #wire-game-overlay { display:block; pointer-events:auto; }
+    #page1.wire-game-mode #對話框,
+    #page1.wire-game-mode #對話框那條線,
+    #page1.wire-game-mode .player-svg,
+    #page1.wire-game-mode #選項框,
+    #page1.wire-game-mode #comic-box,
+    #page1.wire-game-mode #empty-scene-next-hint,
+    #page1.wire-game-mode .角色圖,
+    #page1.wire-game-mode #question-title { display:none !important; visibility:hidden !important; }
+    #wire-game-svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible; touch-action:none; }
+    .wire-hit-point { fill:transparent; stroke:transparent; stroke-width:0; pointer-events:all; cursor:grab; filter:none; }
+    .wire-line { fill:none; stroke-width:3.6; stroke-linecap:round; stroke-linejoin:round; pointer-events:none; }
+    .wire-line-yellow { stroke:#FBE783; }
+    .wire-line-red { stroke:#EC6131; }
+    .wire-line-blue { stroke:#88DCFB; }
+    /* 拉電線小遊戲對話框：式橢圓對話泡泡，尾端指向說話者所在的上方區域 */
+    #wire-game-dialogue {
         position:absolute; left:2%; bottom:10.5%; width:74%; min-height:15%;
         box-sizing:border-box; padding:clamp(10px,2.2vw,20px) clamp(18px,3.6vw,30px);
         z-index:3; color:#fff; background:#000;
@@ -1724,7 +2358,9 @@ body{ min-width:0; min-height:100%; height:100%; width:100%; overflow:hidden; ov
         font-family:'CPTrans', Arial, sans-serif; pointer-events:auto; cursor:pointer;
         display:flex; flex-direction:column; justify-content:center; align-items:stretch;
         text-align:left;
-    }#wire-game-dialogue::after{
+    }
+    /* 對話框右下角的小尾巴，指向說話者 */
+    #wire-game-dialogue::after {
         content:""; position:absolute; right:18%; bottom:-8px;
         width:0; height:0;
         border-top:32px solid #000;
@@ -1733,8 +2369,15 @@ body{ min-width:0; min-height:100%; height:100%; width:100%; overflow:hidden; ov
         transform:rotate(-62deg);
         transform-origin:top center;
         pointer-events:none;
-    }#wire-game-speaker{ display:none !important; }#wire-game-dialogue-text{ position:relative; z-index:1; padding:2px 0 0; width:100%; max-width:68%; margin-left:auto; margin-right:auto; font-size:clamp(14px,3.8vw,19px); line-height:1.55; white-space:pre-line; text-align:left; }#wire-game-feedback{ position:relative; z-index:1; margin-top:8px; color:#ffab0f; font-size:clamp(11px,3vw,14px); text-align:center; }#wire-game-character{ display:none !important; }
-    @media (min-width:500px) and (min-height:500px) {#wire-game-dialogue{ left:2%; bottom:11.5%; width:74%; min-height:17%; padding:14px 28px; border-radius:50% / 50%; } }#end-credits{
+    }
+    #wire-game-speaker { display:none !important; }
+    #wire-game-dialogue-text { position:relative; z-index:1; padding:2px 0 0; width:100%; max-width:68%; margin-left:auto; margin-right:auto; font-size:clamp(14px,3.8vw,19px); line-height:1.55; white-space:pre-line; text-align:left; }
+    #wire-game-feedback { position:relative; z-index:1; margin-top:8px; color:#ffab0f; font-size:clamp(11px,3vw,14px); text-align:center; }
+    #wire-game-character { display:none !important; }
+    @media (min-width:500px) and (min-height:500px) { #wire-game-dialogue { left:2%; bottom:11.5%; width:74%; min-height:17%; padding:14px 28px; border-radius:50% / 50%; } }
+
+            /* 電影式片尾名單：全螢幕黑底，文字由下往上滾動 */
+        #end-credits {
             position: fixed;
             inset: 0;
             z-index: 1000000;
@@ -1744,7 +2387,9 @@ body{ min-width:0; min-height:100%; height:100%; width:100%; overflow:hidden; ov
             color: #fff;
             text-align: center;
             font-family: 'CPTrans', sans-serif;
-        }#end-credits.show{ display: block; }#end-credits .credits-roll{
+        }
+        #end-credits.show { display: block; }
+        #end-credits .credits-roll {
             position: absolute;
             top: 100%;
             left: 0;
@@ -1754,18 +2399,31 @@ body{ min-width:0; min-height:100%; height:100%; width:100%; overflow:hidden; ov
             font-size: clamp(17px, 4.3vw, 22px);
             line-height: 1.45;
             white-space: normal;
-        }#end-credits .credits-heading{
+        }
+        #end-credits .credits-heading {
             margin: 0 0 8px;
             font-size: 1.12em;
-        }#end-credits .credits-gap{ height: 36px; }#end-credits .credits-gap.music-gap{ height: 22px; }#end-credits .credits-note{ line-height: 1.5; }
+        }
+        #end-credits .credits-gap { height: 36px; }
+        #end-credits .credits-gap.music-gap { height: 22px; }
+        #end-credits .credits-note { line-height: 1.5; }
         @keyframes end-credits-scroll {
             from { transform: translateY(0); }
             to { transform: translateY(-100%); }
         }
-        @media (prefers-reduced-motion: reduce) {#end-credits .credits-roll{ animation-duration: 180s; }
-        }#page1.mail-game-mode #mail-game-overlay{
+        @media (prefers-reduced-motion: reduce) {
+            #end-credits .credits-roll { animation-duration: 180s; }
+        }
+
+
+    /* 舊版送信遊戲美術覆蓋區已整併至下方統一樣式。 */
+
+/* ===== 送信分類遊戲：統一美術樣式（覆蓋舊版重複規則） ===== */
+#page1.mail-game-mode #mail-game-overlay{
     background:transparent!important;
-}#page1.mail-game-mode #爽快星開心{
+}
+
+#page1.mail-game-mode #爽快星開心{
     display:block!important;
     position:absolute!important;
     left:-4%!important;
@@ -1775,14 +2433,16 @@ body{ min-width:0; min-height:100%; height:100%; width:100%; overflow:hidden; ov
     height:38%!important;
     z-index:5401!important;
     pointer-events:none!important;
-}#page1.mail-game-mode #爽快星開心 img{
+}
+#page1.mail-game-mode #爽快星開心 img{
     display:block!important;
     width:125%!important;
     height:100%!important;
     max-width:none!important;
     object-fit:contain!important;
     object-position:left bottom!important;
-}#page1.mail-game-mode #mail-game-rule{
+}
+#page1.mail-game-mode #mail-game-rule{
     position:absolute!important;
     top:5%!important;
     left:50%!important;
@@ -1804,7 +2464,8 @@ body{ min-width:0; min-height:100%; height:100%; width:100%; overflow:hidden; ov
     text-align:center!important;
     text-shadow:none!important;
     z-index:6!important;
-}#page1.mail-game-mode #mail-game-feedback{
+}
+#page1.mail-game-mode #mail-game-feedback{
     position:absolute!important;
     top:15%!important;
     left:66%!important;
@@ -1827,7 +2488,8 @@ body{ min-width:0; min-height:100%; height:100%; width:100%; overflow:hidden; ov
     text-align:center!important;
     text-shadow:none!important;
     z-index:8!important;
-}#page1.mail-game-mode #mail-game-feedback::before{
+}
+#page1.mail-game-mode #mail-game-feedback::before{
     display:block!important;
     content:""!important;
     position:absolute!important;
@@ -1841,7 +2503,9 @@ body{ min-width:0; min-height:100%; height:100%; width:100%; overflow:hidden; ov
     border-radius:0!important;
     transform:translateY(-50%)!important;
     clip-path:none!important;
-}#page1.mail-game-mode #mail-game-feedback::after{display:none!important;}#page1.mail-game-mode #mail-game-mailboxes{
+}
+#page1.mail-game-mode #mail-game-feedback::after{display:none!important;}
+#page1.mail-game-mode #mail-game-mailboxes{
     top:26%!important;
     left:1%!important;
     width:98%!important;
@@ -1851,7 +2515,8 @@ body{ min-width:0; min-height:100%; height:100%; width:100%; overflow:hidden; ov
     align-items:center!important;
     justify-items:center!important;
     gap:0!important;
-}#page1.mail-game-mode .mail-game-mailbox{
+}
+#page1.mail-game-mode .mail-game-mailbox{
     width:100%!important;
     height:100%!important;
     max-width:none!important;
@@ -1860,23 +2525,27 @@ body{ min-width:0; min-height:100%; height:100%; width:100%; overflow:hidden; ov
     transform:scale(1.34)!important;
     filter:none!important;
     transition:filter .14s ease!important;
-}#page1.mail-game-mode .mail-game-mailbox.mailbox-target{
+}
+#page1.mail-game-mode .mail-game-mailbox.mailbox-target{
     transform:scale(1.4)!important;
     filter:drop-shadow(0 0 0 #fff)!important;outline:2px solid #fff!important;
-}#page1.mail-game-mode #mail-game-envelope-row{
+}
+#page1.mail-game-mode #mail-game-envelope-row{
     left:0!important;
     bottom:-3%!important;
     width:100%!important;
     height:52%!important;
     pointer-events:none!important;
-}#page1.mail-game-mode .mail-game-envelope-slot{
+}
+#page1.mail-game-mode .mail-game-envelope-slot{
     top:12%!important;
     width:40%!important;
     height:72%!important;
     opacity:.96!important;
     transform:none!important;
     transition:none!important;
-}#page1.mail-game-mode .mail-game-envelope-slot.active{
+}
+#page1.mail-game-mode .mail-game-envelope-slot.active{
     left:-10%!important;
     top:-17%!important;
     width:120%!important;
@@ -1884,13 +2553,15 @@ body{ min-width:0; min-height:100%; height:100%; width:100%; overflow:hidden; ov
     opacity:1!important;
     z-index:6!important;
     pointer-events:auto!important;
-}#page1.mail-game-mode .mail-game-envelope{
+}
+#page1.mail-game-mode .mail-game-envelope{
     display:block!important;
     width:100%!important;
     height:100%!important;
     object-fit:contain!important;
     filter:none!important;
-}#page1.mail-game-mode .mail-game-envelope.dragging{
+}
+#page1.mail-game-mode .mail-game-envelope.dragging{
     position:fixed!important;
     z-index:99999!important;
     width:min(100vw,780px)!important;
@@ -1898,58 +2569,76 @@ body{ min-width:0; min-height:100%; height:100%; width:100%; overflow:hidden; ov
     pointer-events:none!important;
     transform:none!important;
 }
-@media(max-width:600px){#page1.mail-game-mode #爽快星開心{
+@media(max-width:600px){
+    #page1.mail-game-mode #爽快星開心{
         left:-8%!important;
         top:13%!important;
         bottom:auto!important;
         width:34%!important;
         height:32%!important;
-    }#page1.mail-game-mode #爽快星開心 img{width:125%!important;}#page1.mail-game-mode #mail-game-rule{
+    }
+    #page1.mail-game-mode #爽快星開心 img{width:125%!important;}
+    #page1.mail-game-mode #mail-game-rule{
         top:6%!important;
         max-width:94%!important;
         font-size:clamp(24px,6.4vw,33px)!important;
-    }#page1.mail-game-mode #mail-game-feedback{
+    }
+    #page1.mail-game-mode #mail-game-feedback{
         top:16%!important;
         left:67%!important;
         max-width:59%!important;
         padding:9px 13px!important;
         border-radius:16px!important;
         font-size:clamp(14px,3.8vw,18px)!important;
-    }#page1.mail-game-mode #mail-game-feedback::before{
+    }
+    #page1.mail-game-mode #mail-game-feedback::before{
         left:-17px!important;
         border-top-width:10px!important;
         border-bottom-width:10px!important;
         border-right-width:18px!important;
-    }#page1.mail-game-mode #mail-game-mailboxes{
+    }
+    #page1.mail-game-mode #mail-game-mailboxes{
         top:24%!important;
         height:49%!important;
-    }#page1.mail-game-mode .mail-game-mailbox{transform:scale(1.25)!important;}#page1.mail-game-mode .mail-game-mailbox.mailbox-target{transform:scale(1.31)!important;}#page1.mail-game-mode #mail-game-envelope-row{
+    }
+    #page1.mail-game-mode .mail-game-mailbox{transform:scale(1.25)!important;}
+    #page1.mail-game-mode .mail-game-mailbox.mailbox-target{transform:scale(1.31)!important;}
+    #page1.mail-game-mode #mail-game-envelope-row{
         bottom:-4%!important;
         height:51%!important;
-    }#page1.mail-game-mode .mail-game-envelope-slot{
+    }
+    #page1.mail-game-mode .mail-game-envelope-slot{
         width:42%!important;
         height:68%!important;
-    }#page1.mail-game-mode .mail-game-envelope-slot.active{
+    }
+    #page1.mail-game-mode .mail-game-envelope-slot.active{
         left:-14%!important;
         top:-14%!important;
         width:128%!important;
         height:142%!important;
-    }#page1.mail-game-mode .mail-game-envelope.dragging{
+    }
+    #page1.mail-game-mode .mail-game-envelope.dragging{
         width:100vw!important;
         height:78vh!important;
     }
-}#game-container #comic-box .comic-layer.comic-shell-letter{
+}
+
+/* 貝殼信放大：由原本的一半調至約七成，其他圖層不受影響 */
+#game-container #comic-box .comic-layer.comic-shell-letter {
     width: 55% !important;
     height: 55% !important;
     max-width: 55% !important;
     max-height: 55% !important;
-}#story-letter-overlay{
+}
+/* 信件插圖：保留一般場景背景與對話框，不進入模式 */
+#story-letter-overlay {
     position:absolute;
     inset:0;
     z-index:100;
     display:none;
     pointer-events:none;
-}#story-letter-overlay img{
+}
+#story-letter-overlay img {
     position:absolute;
     left:50%;
     top:43%;
@@ -1957,7 +2646,8 @@ body{ min-width:0; min-height:100%; height:100%; width:100%; overflow:hidden; ov
     width:78%;
     height:78%;
     object-fit:contain;
-}#story-letter-overlay img.shell-letter-image{
+}
+#story-letter-overlay img.shell-letter-image {
     width:39%;
     height:39%;
 }
@@ -1965,42 +2655,63 @@ body{ min-width:0; min-height:100%; height:100%; width:100%; overflow:hidden; ov
 @keyframes story-letter-arrive {
     from { opacity:0; transform:translate(-50%,-44%) scale(.86); }
     to { opacity:1; transform:translate(-50%,-50%) scale(1); }
-}#story-letter-overlay img{
+}
+#story-letter-overlay img {
     animation:story-letter-arrive .7s cubic-bezier(.2,.75,.25,1) both!important;
     transform-origin:center center!important;
-}#page1.mail-game-mode #mail-game-overlay{overflow:visible!important;}#page1.mail-game-mode #mail-game-mailboxes{
+}
+
+/* ===== 郵筒遊戲視覺修正：最末端強制覆蓋所有舊版規則 ===== */
+#page1.mail-game-mode #mail-game-overlay{overflow:visible!important;}
+#page1.mail-game-mode #mail-game-mailboxes{
  top:22%!important;left:0!important;width:100%!important;height:58%!important;
  overflow:visible!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
  justify-items:center!important;align-items:center!important;
-}#page1.mail-game-mode .mail-game-mailbox{
+}
+#page1.mail-game-mode .mail-game-mailbox{
  display:block!important;width:145%!important;height:145%!important;
  max-width:none!important;max-height:none!important;object-fit:contain!important;
  transform:scale(1.55)!important;transform-origin:center center!important;
  position:relative!important;z-index:2!important;
-}#page1.mail-game-mode .mail-game-mailbox.mailbox-target{
+}
+/* 郵筒只保留拖放判定，不顯示白色感應框或發光效果 */
+#page1.mail-game-mode .mail-game-mailbox.mailbox-target{
  transform:scale(1.55)!important;
  filter:none!important;
  outline:none!important;
  box-shadow:none!important;
-}#page1.mail-game-mode #爽快星開心{
+}
+#page1.mail-game-mode #爽快星開心{
  position:absolute!important;left:-7%!important;top:-5%!important;right:auto!important;bottom:auto!important;
  width:39%!important;height:48%!important;margin:0!important;padding:0!important;
  transform:none!important;z-index:5401!important;
-}#page1.mail-game-mode #爽快星開心 img{
+}
+#page1.mail-game-mode #爽快星開心 img{
  width:135%!important;height:100%!important;max-width:none!important;
  object-fit:contain!important;object-position:left top!important;transform:none!important;
-}#page1.mail-game-mode #mail-game-rule{
+}
+#page1.mail-game-mode #mail-game-rule{
  top:5%!important;left:50%!important;color:#000!important;background:#ff9b55!important;
  border:3px solid #000!important;border-radius:24px!important;padding:8px 24px!important;
  box-shadow:none!important;text-shadow:none!important;
-}#page1.mail-tutorial-mode #對話框{border:3px solid #000!important;border-radius:26px!important;}#page1.mail-tutorial-mode #對話框::after{
+}
+#page1.mail-tutorial-mode #對話框{border:3px solid #000!important;border-radius:26px!important;}
+#page1.mail-tutorial-mode #對話框::after{
  border-top-color:#000!important;border-right-color:transparent!important;filter:none!important;
 }
-@media(max-width:600px){#page1.mail-game-mode #mail-game-mailboxes{top:21%!important;height:59%!important;}#page1.mail-game-mode .mail-game-mailbox{
+@media(max-width:600px){
+ #page1.mail-game-mode #mail-game-mailboxes{top:21%!important;height:59%!important;}
+ #page1.mail-game-mode .mail-game-mailbox{
   width:132%!important;height:132%!important;transform:scale(1.38)!important;
- }#page1.mail-game-mode .mail-game-mailbox.mailbox-target{transform:scale(1.48)!important;}#page1.mail-game-mode #爽快星開心{
+ }
+ #page1.mail-game-mode .mail-game-mailbox.mailbox-target{transform:scale(1.48)!important;}
+ #page1.mail-game-mode #爽快星開心{
   left:-9%!important;top:-7%!important;width:43%!important;height:43%!important;
- }#page1.mail-game-mode #爽快星開心 img{width:135%!important;height:100%!important;}#page1.mail-game-mode #mail-game-rule{top:4%!important;border-radius:22px!important;}#page1.mail-tutorial-mode #對話框{border:3px solid #000!important;border-radius:26px!important;}#page1.mail-tutorial-mode #對話框::after{border-top-color:#000!important;filter:none!important;}
+ }
+ #page1.mail-game-mode #爽快星開心 img{width:135%!important;height:100%!important;}
+ #page1.mail-game-mode #mail-game-rule{top:4%!important;border-radius:22px!important;}
+ #page1.mail-tutorial-mode #對話框{border:3px solid #000!important;border-radius:26px!important;}
+ #page1.mail-tutorial-mode #對話框::after{border-top-color:#000!important;filter:none!important;}
 }
 
 </style>
